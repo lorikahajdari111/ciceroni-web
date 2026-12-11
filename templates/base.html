@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Ciceroni Dixhital{% endblock %}</title>
+
+    <!-- CSS -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/img/brand/logo.svg' %}">
+	<link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/menu.css' %}">
+</head>
+
+<body>
+
+{% include 'language_switcher.html' %}
+
+<!-- MENU / HEADER -->
+{% include 'partials/navbar.html' %}
+
+<!-- KONTENTI I FAQES -->
+{% block content %}
+{% endblock %}
+
+<!-- FOOTER -->
+{% include 'partials/footer.html' %}
+
+<!-- JS -->
+
+<script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+<script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+
+<!-- PLUGINS (KJO ËSHTË ZGJIDHJA E ERROR-AVE) -->
+<script src="{% static 'assets/js/jquery.stellar.min.js' %}"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/mixitup@3/dist/mixitup.min.js"></script>
+
+<script src="{% static 'assets/js/menu.js' %}"></script>
+<script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+<script src="{% static 'assets/js/wow.min.js' %}"></script>
+<script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+
+<!-- MAIN JS (GJITHMONË I FUNDIT) -->
+<script src="{% static 'assets/js/scripts.js' %}"></script>
+
+</body>
+</html>

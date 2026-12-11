@@ -1,0 +1,182 @@
+{% extends "dashboard/base.html" %}
+{% block title %}
+  {% if faq %}Ndrysho FAQ{% else %}Shto FAQ të Re{% endif %} - Ciceroni Admin
+{% endblock %}
+{% block menu_faqs_active %}active{% endblock %}
+{% block page_heading %}
+  {% if faq %}Ndrysho Pyetjen{% else %}Shto Pyetje të Re{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="bx {% if faq %}bx-edit{% else %}bx-plus-circle{% endif %} me-2"></i>
+          {% if faq %}Ndrysho Pyetjen{% else %}Shto Pyetje të Re{% endif %}
+        </h5>
+      </div>
+      <div class="card-body">
+        {% if faq.submitted_by %}
+        <div class="alert alert-info d-flex align-items-center mb-4">
+          <i class="bx bx-user-circle me-2 fs-4"></i>
+          <div>
+            Kjo pyetje u dërgua nga përdoruesi <strong>{{ faq.submitted_by.username }}</strong>
+            ({{ faq.submitted_by.email|default:"pa email" }}) më {{ faq.created_at|date:"d M Y, H:i" }}.
+            {% if faq.contact_email or faq.contact_phone %}
+            <div class="mt-2">
+              <strong>Kontakti për përgjigjen:</strong>
+              {% if faq.contact_email %}
+              <a href="mailto:{{ faq.contact_email }}" class="btn btn-sm btn-outline-primary ms-2">
+                <i class="bx bx-envelope"></i> {{ faq.contact_email }}
+              </a>
+              {% endif %}
+              {% if faq.contact_phone %}
+              <a href="tel:{{ faq.contact_phone }}" class="btn btn-sm btn-outline-success ms-2">
+                <i class="bx bx-phone"></i> {{ faq.contact_phone }}
+              </a>
+              {% endif %}
+            </div>
+            {% endif %}
+            Shkruani përgjigjen më poshtë dhe publikojeni për ta shfaqur në faqen publike.
+          </div>
+        </div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold" for="id_question">
+              Pyetja <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="id_question"
+              name="question"
+              value="{{ faq.question|default:'' }}"
+              placeholder="Shkruani pyetjen e klientit/turistit..."
+              required
+              maxlength="500"
+            >
+            <small class="text-muted">Shembull: "Si mund të arrij në Gjilan nga Prishtina?"</small>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold" for="id_answer">
+              Përgjigja <span class="text-danger">*</span>
+            </label>
+            <textarea
+              class="form-control"
+              id="id_answer"
+              name="answer"
+              rows="6"
+              placeholder="Shkruani përgjigjen e plotë dhe të qartë..."
+              required
+            >{{ faq.answer|default:'' }}</textarea>
+            <small class="text-muted">Jepni përgjigje të qartë, informative dhe miqësore.</small>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" for="id_order">
+                Rendi i shfaqjes
+              </label>
+              <input
+                type="number"
+                class="form-control"
+                id="id_order"
+                name="order"
+                value="{{ faq.order|default:'0' }}"
+                min="0"
+                max="9999"
+              >
+              <small class="text-muted">0 = i pari. Numri më i vogël del sipër.</small>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" for="id_contact_email">
+                Email për kontakt (Opsionale)
+              </label>
+              <input
+                type="email"
+                class="form-control"
+                id="id_contact_email"
+                name="contact_email"
+                value="{{ faq.contact_email|default:'' }}"
+                placeholder="email@example.com"
+              >
+              <small class="text-muted">Për të dërguar përgjigjen direkt.</small>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold" for="id_contact_phone">
+                Numër telefoni (Opsionale)
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="id_contact_phone"
+                name="contact_phone"
+                value="{{ faq.contact_phone|default:'' }}"
+                placeholder="+383 44 123 456"
+              >
+              <small class="text-muted">Për të dërguar përgjigjen direkt.</small>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-12 d-flex align-items-center pt-3">
+              <div class="form-check form-switch mt-2">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  id="id_is_published"
+                  name="is_published"
+                  {% if faq.is_published or not faq %}checked{% endif %}
+                >
+                <label class="form-check-label fw-semibold" for="id_is_published">
+                  Publiko në faqen publike
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 pt-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bx bx-save me-1"></i>
+              {% if faq %}Ruaj Ndryshimet{% else %}Shto FAQ{% endif %}
+            </button>
+            <a href="{% url 'dashboard_faqs' %}" class="btn btn-outline-secondary">
+              <i class="bx bx-x me-1"></i> Anulo
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if faq %}
+    <div class="card mt-3 border-0 bg-label-secondary">
+      <div class="card-body py-2 px-3">
+        <small class="text-muted">
+          <strong>Krijuar:</strong> {{ faq.created_at|date:"d M Y, H:i" }}
+          &nbsp;&bull;&nbsp;
+          <strong>Ndryshuar fundit:</strong> {{ faq.updated_at|date:"d M Y, H:i" }}
+        </small>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Pyetjet e Shpeshta - Ciceroni Admin{% endblock %}
+{% block menu_faqs_active %}active{% endblock %}
+{% block page_heading %}Pyetjet e Shpeshta (FAQ){% endblock %}
+
+{% block content %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show mb-3" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div>
+      <h5 class="mb-0">Pyetjet e Shpeshta</h5>
+      <small class="text-muted">
+        Menaxhoni pyetjet dhe përgjigjet që shfaqen në faqen publike <code>/faq/</code>.
+        Rendi i shfaqjes kontrollohet nga numri i "Rendit" (0 = i pari).
+      </small>
+    </div>
+    <a href="{% url 'dashboard_faq_create' %}" class="btn btn-primary">
+      <i class="bx bx-plus me-1"></i> Shto Pyetje të Re
+    </a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th style="width:60px;">Rendi</th>
+          <th>Pyetja &amp; Përgjigja</th>
+          <th style="width:130px;">Dërguar nga</th>
+          <th style="width:120px;">Statusi</th>
+          <th style="width:140px;">Data</th>
+          <th style="width:150px;">Veprimet</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if faqs %}
+          {% for faq in faqs %}
+          <tr{% if not faq.is_answered %} class="table-warning"{% endif %}>
+            <td>
+              <span class="badge bg-label-secondary fw-bold fs-6">{{ faq.order }}</span>
+            </td>
+            <td>
+              <div class="fw-semibold" style="max-width:500px;">{{ faq.question }}</div>
+              {% if faq.is_answered %}
+              <small class="text-muted d-block mt-1" style="white-space:normal;max-width:500px;">
+                {{ faq.answer|truncatewords:16 }}
+              </small>
+              {% else %}
+              <small class="text-danger d-block mt-1"><i class="bx bx-error-circle"></i> Ende pa përgjigje</small>
+              {% endif %}
+            </td>
+            <td>
+              {% if faq.submitted_by %}
+                <span class="badge bg-label-info">{{ faq.submitted_by.username }}</span>
+              {% else %}
+                <span class="text-muted small">Admin</span>
+              {% endif %}
+              {% if faq.contact_email or faq.contact_phone %}
+              <div class="mt-1">
+                {% if faq.contact_email %}
+                <a href="mailto:{{ faq.contact_email }}" class="text-decoration-none" title="Email">
+                  <i class="bx bx-envelope text-primary"></i>
+                </a>
+                {% endif %}
+                {% if faq.contact_phone %}
+                <a href="tel:{{ faq.contact_phone }}" class="text-decoration-none ms-1" title="Telefoni">
+                  <i class="bx bx-phone text-success"></i>
+                </a>
+                {% endif %}
+              </div>
+              {% endif %}
+            </td>
+            <td>
+              {% if not faq.is_answered %}
+                <span class="badge bg-warning">Pa përgjigje</span>
+              {% elif faq.is_published %}
+                <span class="badge bg-success">Publikuar</span>
+              {% else %}
+                <span class="badge bg-secondary">I fshehur</span>
+              {% endif %}
+            </td>
+            <td>
+              <small class="text-muted">{{ faq.created_at|date:"d M Y" }}</small>
+            </td>
+            <td>
+              <div class="d-flex gap-1">
+                <!-- Toggle publiko/fshih -->
+                <form method="post" action="{% url 'dashboard_faq_toggle' faq.pk %}">
+                  {% csrf_token %}
+                  <button type="submit"
+                    class="btn btn-sm {% if faq.is_published %}btn-outline-warning{% else %}btn-outline-success{% endif %}"
+                    title="{% if faq.is_published %}Fshi nga publiku{% else %}Publiko{% endif %}">
+                    <i class="bx {% if faq.is_published %}bx-hide{% else %}bx-show{% endif %}"></i>
+                  </button>
+                </form>
+                <!-- Ndrysho -->
+                <a href="{% url 'dashboard_faq_edit' faq.pk %}" class="btn btn-sm btn-outline-primary" title="Ndrysho">
+                  <i class="bx bx-edit"></i>
+                </a>
+                <!-- Fshi -->
+                <a href="{% url 'dashboard_faq_delete' faq.pk %}" class="btn btn-sm btn-outline-danger" title="Fshi">
+                  <i class="bx bx-trash"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6" class="text-center py-5 text-muted">
+              <i class="bx bx-help-circle bx-lg d-block mb-2" style="font-size:3rem;"></i>
+              Nuk ka pyetje aktualisht. Kliko <strong>"Shto Pyetje të Re"</strong> për të filluar.
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if faqs %}
+  <div class="card-footer text-muted small">
+    Gjithsej <strong>{{ faqs|length }}</strong> pyetje të regjistruara —
+    faqja publike shfaq vetëm ato me statusin <span class="badge bg-success">Publikuar</span>.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

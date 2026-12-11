@@ -1,0 +1,266 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Mesazhet e Kontaktit - Ciceroni Admin{% endblock %}
+{% block menu_contact_messages_active %}active{% endblock %}
+{% block page_heading %}Mesazhet e Kontaktit{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <div>
+      <h5 class="mb-0">Mesazhet e Kontaktit</h5>
+      <small class="text-muted">Mesazhet e dërguara nga vizitorët/turistët përmes formës së kontaktit (/contact/).</small>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-outline-danger" onclick="bulkDelete()">Fshi të Zgjedhurat</button>
+      <button type="button" class="btn btn-success" onclick="bulkMarkRead()">Shëno si të Lexuara</button>
+    </div>
+  </div>
+
+  <div id="cm-alert" class="alert alert-danger m-3" style="display:none;"></div>
+  <div id="cm-success" class="alert alert-success m-3" style="display:none;"></div>
+
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width: 40px;">
+            <input type="checkbox" id="select-all-cm" onchange="toggleSelectAll()">
+          </th>
+          <th>Dërguesi</th>
+          <th>Subjekti</th>
+          <th>Mesazhi</th>
+          <th>Statusi</th>
+          <th>Data</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="cm-table-body">
+        <tr><td colspan="7" class="text-muted">Duke ngarkuar&hellip;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal për shikimin e plotë të mesazhit -->
+<div class="modal fade" id="cmViewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Mesazhi i Plotë</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-1"><strong id="cm-modal-name"></strong> &lt;<span id="cm-modal-email"></span>&gt;</p>
+        <p class="text-muted mb-3"><small id="cm-modal-date"></small></p>
+        <p class="mb-1"><strong>Subjekti:</strong> <span id="cm-modal-subject"></span></p>
+        <hr>
+        <p id="cm-modal-message" style="white-space:pre-wrap;"></p>
+      </div>
+      <div class="modal-footer">
+        <a id="cm-modal-reply" href="#" class="btn btn-primary">
+          <i class="bx bx-envelope"></i> Përgjigju me Email
+        </a>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Mbyll</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const API_URL = '/api/contact-messages/';
+  const csrfToken = '{{ csrf_token }}';
+  let currentMessages = [];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    loadMessages();
+  });
+
+  function showAlert(message, isSuccess = false) {
+    const errorBox = document.getElementById('cm-alert');
+    const successBox = document.getElementById('cm-success');
+    if (isSuccess) {
+      successBox.textContent = message;
+      successBox.style.display = 'block';
+      errorBox.style.display = 'none';
+    } else {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+      successBox.style.display = 'none';
+    }
+  }
+
+  function loadMessages() {
+    fetch(API_URL, { credentials: 'same-origin' })
+      .then((response) => {
+        if (!response.ok) throw new Error('Kërkesa dështoi me statusin ' + response.status);
+        return response.json();
+      })
+      .then((data) => {
+        currentMessages = data;
+        renderTable(data);
+      })
+      .catch((error) => {
+        showAlert('Nuk u ngarkuan mesazhet: ' + error.message);
+      });
+  }
+
+  function renderTable(items) {
+    const body = document.getElementById('cm-table-body');
+    if (!items.length) {
+      body.innerHTML = '<tr><td colspan="7" class="text-muted">Ende nuk ka mesazhe.</td></tr>';
+      return;
+    }
+    body.innerHTML = items
+      .map(
+        (m) => `
+        <tr${!m.is_read ? ' style="background:#fff8e1;"' : ''}>
+          <td>
+            <input type="checkbox" class="cm-checkbox" value="${m.pk}">
+          </td>
+          <td>
+            <div>
+              <span class="fw-semibold">${escapeHtml(m.name)}</span>
+              <br>
+              <small class="text-muted">${escapeHtml(m.email)}</small>
+            </div>
+          </td>
+          <td>${escapeHtml(m.subject || '-')}</td>
+          <td>
+            <div style="max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              ${escapeHtml(m.message)}
+            </div>
+          </td>
+          <td>
+            ${m.is_read
+              ? '<span class="badge bg-secondary">Lexuar</span>'
+              : '<span class="badge bg-warning">E Re</span>'}
+          </td>
+          <td><small>${new Date(m.created_at).toLocaleDateString('sq-AL')}</small></td>
+          <td class="text-nowrap">
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="viewMessage(${m.pk})">Shiko</button>
+            ${!m.is_read
+              ? `<button class="btn btn-sm btn-success me-1" onclick="markRead(${m.pk})">Lexuar</button>`
+              : ''}
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteMessage(${m.pk})">Fshi</button>
+          </td>
+        </tr>`
+      )
+      .join('');
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text == null ? '' : text;
+    return div.innerHTML;
+  }
+
+  function toggleSelectAll() {
+    const selectAll = document.getElementById('select-all-cm');
+    document.querySelectorAll('.cm-checkbox').forEach(cb => cb.checked = selectAll.checked);
+  }
+
+  function getSelectedIds() {
+    return Array.from(document.querySelectorAll('.cm-checkbox:checked')).map(cb => parseInt(cb.value));
+  }
+
+  function viewMessage(pk) {
+    const m = currentMessages.find(x => x.pk === pk);
+    if (!m) return;
+    document.getElementById('cm-modal-name').textContent = m.name;
+    document.getElementById('cm-modal-email').textContent = m.email;
+    document.getElementById('cm-modal-date').textContent = new Date(m.created_at).toLocaleString('sq-AL');
+    document.getElementById('cm-modal-subject').textContent = m.subject || '(pa subjekt)';
+    document.getElementById('cm-modal-message').textContent = m.message;
+    document.getElementById('cm-modal-reply').href = `mailto:${m.email}?subject=${encodeURIComponent('Re: ' + (m.subject || 'Mesazhi juaj'))}`;
+
+    if (!m.is_read) markRead(pk, /* silent */ true);
+
+    const modal = new bootstrap.Modal(document.getElementById('cmViewModal'));
+    modal.show();
+  }
+
+  function markRead(pk, silent) {
+    fetch(`${API_URL}${pk}/`, {
+      method: 'PATCH',
+      headers: { 'X-CSRFToken': csrfToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ is_read: true }),
+      credentials: 'same-origin',
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('Kërkesa dështoi');
+        if (!silent) showAlert('Mesazhi u shënua si i lexuar.', true);
+        loadMessages();
+      })
+      .catch((error) => {
+        if (!silent) showAlert('Nuk u shënua si i lexuar: ' + error.message);
+      });
+  }
+
+  function deleteMessage(pk) {
+    if (!window.confirm('Fshi këtë mesazh? Ky veprim nuk mund të kthehet.')) return;
+    fetch(`${API_URL}${pk}/`, {
+      method: 'DELETE',
+      headers: { 'X-CSRFToken': csrfToken },
+      credentials: 'same-origin',
+    })
+      .then((response) => {
+        if (!response.ok && response.status !== 204) throw new Error('Kërkesa dështoi');
+        showAlert('Mesazhi u fshi me sukses.', true);
+        loadMessages();
+      })
+      .catch((error) => {
+        showAlert('Nuk u fshi mesazhi: ' + error.message);
+      });
+  }
+
+  function bulkMarkRead() {
+    const ids = getSelectedIds();
+    if (!ids.length) {
+      showAlert('Ju lutem zgjidhni së paku një mesazh.');
+      return;
+    }
+    Promise.all(ids.map(id =>
+      fetch(`${API_URL}${id}/`, {
+        method: 'PATCH',
+        headers: { 'X-CSRFToken': csrfToken, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_read: true }),
+        credentials: 'same-origin',
+      })
+    ))
+      .then(() => {
+        showAlert(`${ids.length} mesazh(e) u shënuan si të lexuara.`, true);
+        document.getElementById('select-all-cm').checked = false;
+        loadMessages();
+      })
+      .catch((error) => {
+        showAlert('Nuk u shënuan: ' + error.message);
+      });
+  }
+
+  function bulkDelete() {
+    const ids = getSelectedIds();
+    if (!ids.length) {
+      showAlert('Ju lutem zgjidhni së paku një mesazh.');
+      return;
+    }
+    if (!window.confirm(`Fshi ${ids.length} mesazh(e)? Ky veprim nuk mund të kthehet.`)) return;
+    Promise.all(ids.map(id =>
+      fetch(`${API_URL}${id}/`, {
+        method: 'DELETE',
+        headers: { 'X-CSRFToken': csrfToken },
+        credentials: 'same-origin',
+      })
+    ))
+      .then(() => {
+        showAlert(`${ids.length} mesazh(e) u fshinë me sukses.`, true);
+        document.getElementById('select-all-cm').checked = false;
+        loadMessages();
+      })
+      .catch((error) => {
+        showAlert('Nuk u fshinë: ' + error.message);
+      });
+  }
+</script>
+{% endblock %}

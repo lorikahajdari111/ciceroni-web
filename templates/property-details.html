@@ -1,0 +1,391 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+	<!-- SITE TITLE -->
+	<title>Ciceroni Dixhital - Gjilani</title>
+	<!-- Latest Bootstrap min CSS -->
+	<link rel="icon" type="image/svg+xml" href="{% static 'assets/img/brand/logo.svg' %}">
+	<link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+	<!-- Font Awesome CSS -->
+	<link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/fonts/themify-icons.css' %}">
+	<!--- owl carousel Css-->
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.carousel.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.theme.css' %}">
+	<!--fonts icons Css-->
+	<link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}">
+	<!--prettyPhoto css-->
+	<link href="{% static 'assets/css/prettyPhoto.css' %}" rel="stylesheet">
+	<!-- animate CSS -->
+	<link rel="stylesheet" href="{% static 'assets/css/animate.css' %}		">
+	<!-- Slick css -->
+	<link rel="stylesheet" href="{% static 'assets/css/slick.css' %}	">
+	<!-- Style CSS -->
+	<link rel="stylesheet" href="{% static 'assets/css/menu.css' %}	">
+	<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+	<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+	<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+	<!--[if lt IE 9]>
+		  <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+		  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+		<![endif]-->
+</head>
+
+<body data-spy="scroll" data-offset="80">
+
+
+
+	<!-- START PRELOADER -->
+	<div class="preloader">
+		<div class="status">
+			<div class="status-mes"></div>
+		</div>
+	</div>
+	<!-- END PRELOADER -->
+
+	<!-- START NAVBAR -->
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close mt-3">
+				<span class="icon-close2 js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	<header class="site-navbar js-sticky-header site-navbar-target" role="banner">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-12 col-xl-4">
+					<h1 class="mb-0 site-logo"><a href="{% url 'home' %}" style="display:flex;align-items:center;gap:30px;padding-left:50px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.7em;width:auto;flex-shrink:0;" aria-hidden="true">Ciceroni Dixhital i Gjilanit</a></h1>
+				</div>
+				<div class="col-12 col-xl-8 nav-always-visible">
+					<nav class="site-navigation position-relative" role="navigation">
+						<ul class="site-menu main-menu js-clone-nav mr-auto nav-always-visible" style="margin-left: 200px;">
+							<li><a class="nav-link" href="{% url 'home' %}">Ballina</a></li>
+							<li><a class="nav-link" href="{% url 'about' %}">Rreth Nesh</a></li>
+							<li><a href="{% url 'property' %}" class="nav-link">Objektet</a></li>
+							<li><a href="{% url 'gallery' %}">Galeria</a></li>
+							<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							<li><a class="nav-link" href="{% url 'contact' %}">Kontakt</a></li>
+                            {% if request.user.is_authenticated %}
+                                {% if request.user.is_staff %}
+                                    <li><a class="nav-link" href="{% url 'dashboard_home' %}"><i class="fa fa-tachometer"></i> Dashboard</a></li>
+                                {% endif %}
+                                <li><a class="nav-link" href="{% url 'logout' %}">Dil</a></li>
+                            {% else %}
+                                <li><a class="nav-link" href="{% url 'login' %}">Identifikohu</a></li>
+                                <li><a class="nav-link" href="{% url 'register' %}">Regjistrohu</a></li>
+                            {% endif %}
+                        </ul>
+					</nav>
+				</div>
+				<div class="col-6 d-none ml-md-0 py-3" style="position: relative; top: 3px;">
+					<a href="#" class="site-menu-toggle js-menu-toggle float-right"><span
+							class="icon-menu h3"></span></a>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- END NAVBAR-->
+
+	<!-- START SECTION TOP -->
+	<section class="section-top">
+		<div class="container">
+			<div class="col-lg-10 offset-lg-1 col-xs-12 text-center">
+				<div class="section-top-title wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s"
+					data-wow-offset="0">
+					<h1>Single Property</h1>
+				</div><!-- //.HERO-TEXT -->
+			</div><!--- END COL -->
+		</div><!--- END CONTAINER -->
+	</section>
+	<!-- END SECTION TOP -->
+
+	<!-- START SINGLE PROPERTY DETAILS -->
+	<section class="property_single_details section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-9 col-sm-9 col-xs-12">
+					<div class="property_single_details_slide">
+						<img src="{% static 'assets/img/2.jpg' %}" class="img-fluid" alt="About-Slide">
+					</div>
+					<div class="property_single_details_price">
+						<h1>{{ landmark.name }}</h1>
+						<h4>$235,254</h4>
+						<p>{{ landmark.location }}</p>
+						<ul>
+							<li><i class="fa fa-check"></i> 4 bed rooms</li>
+							<li><i class="fa fa-check"></i> 1 garage</li>
+							<li><i class="fa fa-check"></i> 960 sq ft</li>
+						</ul>
+					</div>
+					<div class="property_single_details_description">
+						<h4>Property description</h4>
+						<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+							been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
+							galley of type and scrambled it to make a type specimen book. It has survived not only five
+							centuries, but also the leap into electronic typesetting, remaining essentially unchanged.
+							It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum
+							passages, and more recently with desktop publishing software like Aldus PageMaker including
+							versions of Lorem Ipsum.</p>
+					</div>
+					<div class="property_info">
+						<div class="row">
+							<div class="col-md-12 col-sm-12 col-xs-12">
+								<div class="single_property_list">
+									<h4>Amenities</h4>
+									<ul class="single_property_list_mr">
+										<li><i class="fa fa-check"></i> Video</li>
+										<li><i class="fa fa-check"></i> Hairdryer</li>
+										<li><i class="fa fa-check"></i> Cot</li>
+										<li><i class="fa fa-check"></i> Dishwasher</li>
+										<li><i class="fa fa-check"></i> Parquet</li>
+										<li><i class="fa fa-check"></i> Iron</li>
+									</ul>
+									<ul class="single_property_list_mr">
+										<li><i class="fa fa-check"></i> Air conditioning</li>
+										<li><i class="fa fa-check"></i> Cable TV</li>
+										<li><i class="fa fa-check"></i> Grill</li>
+										<li><i class="fa fa-check"></i> Juicer</li>
+										<li><i class="fa fa-check"></i> Use of pool</li>
+										<li><i class="fa fa-check"></i> Toaster</li>
+									</ul>
+									<ul>
+										<li><i class="fa fa-check"></i> Video</li>
+										<li><i class="fa fa-check"></i> Hairdryer</li>
+										<li><i class="fa fa-check"></i> Cot</li>
+										<li><i class="fa fa-check"></i> Dishwasher</li>
+										<li><i class="fa fa-check"></i> Parquet</li>
+										<li><i class="fa fa-check"></i> Iron</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="property_map">
+						<h4>on map</h4>
+						<div class="map-pro">
+							<iframe
+								src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.957183635167!2d-74.00402768559431!3d40.71895904512855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2598a1316e7a7%3A0x47bb20eb6074b3f0!2sNew%20Work%20City%20-%20(CLOSED)!5e0!3m2!1sbn!2sbd!4v1600305497356!5m2!1sbn!2sbd"
+								style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+						</div>
+					</div>
+					<div class="single_similar_property">
+						<div class="row">
+							<div class="col-md-6 col-sm-6 col-xs-12">
+								<div class="single_property">
+									<img src="{% static 'assets/img/property/1.jpg' %}" class="img-fluid" alt="" />
+									<div class="single_property_description text-center">
+										<span><i class="fa fa-object-group"></i> 900 sq ft</span>
+										<span><i class="fa fa-bed"></i> 4 Badrooms</span>
+										<span><i class="fa fa-star-o"></i> 2 Baths</span>
+									</div>
+									<div class="single_property_content">
+										<h4><a href="#">2045 B Street</a></h4>
+										<p>Lorem Ipsum is not simply random text. It has roots in a piece of classical.
+										</p>
+
+									</div>
+									<div class="single_property_price">
+										High Meadow Lane Mount Pleasant <span>$ 170,000</span>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+									</div>
+								</div><!--- END SINGLE PROPERTY -->
+							</div><!--- END COL -->
+							<div class="col-md-6 col-sm-6 col-xs-12">
+								<div class="single_property">
+									<img src="{% static 'assets/img/property/2.jpg' %}" class="img-fluid" alt="" />
+									<div class="single_property_description text-center">
+										<span><i class="fa fa-object-group"></i> 900 sq ft</span>
+										<span><i class="fa fa-bed"></i> 4 Badrooms</span>
+										<span><i class="fa fa-star-o"></i> 2 Baths</span>
+									</div>
+									<div class="single_property_content">
+										<h4><a href="#">Lynn Ogden Lane</a></h4>
+										<p>Lorem Ipsum is not simply random text. It has roots in a piece of classical.
+										</p>
+
+									</div>
+									<div class="single_property_price">
+										High Meadow Lane Mount Pleasant <span>$ 170,000</span>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+										<i class="fa fa-star"></i>
+									</div>
+								</div><!--- END SINGLE PROPERTY -->
+							</div><!--- END COL -->
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-md-3 col-sm-3 col-xs-12">
+					<div class="single_property_form">
+						<h4>Enquire here</h4>
+						<form class="form" name="enq" method="POST" action="{% url 'contact' %}"
+      onsubmit="return validation();">
+    {% csrf_token %}
+
+    <div class="row">
+        <div class="form-group col-md-12">
+            <input type="text" name="name" class="form-control" placeholder="Name" required>
+        </div>
+
+        <div class="form-group col-md-12">
+            <input type="email" name="email" class="form-control" placeholder="Email" required>
+        </div>
+
+        <div class="form-group col-md-12">
+            <input type="text" name="phone" class="form-control" placeholder="Phone" required>
+        </div>
+
+        <div class="form-group col-md-12">
+            <textarea rows="6" name="message" class="form-control" placeholder="Your Message" required></textarea>
+        </div>
+
+        <div class="col-md-12">
+            <input type="submit" value="Send message" class="btn btn-lg btn-contact-bg">
+        </div>
+    </div>
+</form>
+					</div>
+					<div class="single_property_form_agent">
+						<div class="single_property_form_agent_profile">
+							<img src="{% static 'assets/img/team/team-1.jpg' %}" class="img-fluid" alt="" />
+							<h4><i class="fa fa-phone"></i> +88 123 123 123</h4>
+							<h4><a href="#">info@example.com</a></h4>
+						</div>
+						<div class="single_property_form_agent_profile">
+							<img src="{% static 'assets/img/team/team-2.jpg' %}	" class="img-fluid" alt="" />
+							<h4><i class="fa fa-phone"></i> +88 123 123 123</h4>
+							<h4><a href="#">info@example.com</a></h4>
+						</div>
+					</div>
+				</div><!--- END COL -->
+			</div>
+		</div>
+	</section>
+	<!-- START SINGLE PROPERTY DETAILS -->
+
+	<!-- START FOOTER -->
+	<footer class="footer-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center">
+					<div class="footer_social">
+						<ul>
+							<li><a data-toggle="tooltip" data-placement="top" title="Facebook" href="https://www.facebook.com/GjilanOfficial" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-facebook"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Instagram" href="https://www.instagram.com/gjilankosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-instagram"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Youtube" href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-youtube"></i></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="row footer-padding">
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Kontaktoni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><i class="fa fa-map-marker"></i> <span>Rr. Zija Prishtina, Gjilan, Kosovë</span></li>
+								<li><i class="fa fa-phone"></i> <span>+383 45 000 000</span></li>
+								<li><i class="fa fa-envelope"></i> <span>info@ciceronidixhital.com</span></li>
+								<li><i class="fa fa-clock-o"></i> <span>E Hënë - E Shtunë: 09:00 - 18:00</span></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Faqet</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'home' %}">Ballina</a></li>
+								<li><a href="{% url 'about' %}">Rreth Nesh</a></li>
+								<li><a href="{% url 'property' %}">Objektet</a></li>
+								<li><a href="{% url 'gallery' %}">Galeria</a></li>
+								<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Eksploro Gjilanin</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'gallery' %}">Monumentet</a></li>
+								<li><a href="{% url 'gallery' %}">Kultura</a></li>
+								<li><a href="{% url 'gallery' %}">Edukimi</a></li>
+								<li><a href="{% url 'gallery' %}">Sporti</a></li>
+								<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Ndiqni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'contact' %}">Na Shkruani</a></li>
+								<li><a href="https://www.facebook.com/GjilanOfficial" target="_blank">Facebook</a></li>
+								<li><a href="https://www.instagram.com/gjilankosovo" target="_blank">Instagram</a></li>
+								<li><a href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank">YouTube</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+			<div class="row text-center">
+				<div class="col-lg-12 col-sm-12 col-xs-12 wow zoomIn">
+					<p class="footer_copyright" style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.4em;width:auto;" aria-hidden="true">Ciceroni Dixhital &copy; 2026 All Rights Reserved</p>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</footer>
+	<!-- END FOOTER -->
+
+	<!-- Latest jQuery -->
+	<script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+	<!-- Latest compiled and minified Bootstrap -->
+	<script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+	<!-- modernizer JS -->
+	<script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}	"></script>
+	<!-- owl-carousel min js  -->
+	<script src="{% static 'assets/owlcarousel/js/owl.carousel.min.js' %}"></script>
+	<!-- Menu js -->
+	<script src="{% static 'assets/js/menu.js' %}"></script>
+	<script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+	<!-- scrolltopcontrol js -->
+	<script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+	<!-- WOW - Reveal Animations When You Scroll -->
+	<script src="{% static 'assets/js/wow.min.js' %}"></script>
+	<!-- scripts js -->
+	<script src="{% static 'assets/js/scripts.js' %}"></script>
+</body>
+
+</html>

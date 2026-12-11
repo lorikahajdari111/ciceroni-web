@@ -1,0 +1,104 @@
+.landmark-hero {
+	position: relative;
+	height: 340px;
+	background-size: cover;
+	background-position: center;
+	background-color: #1b2430;
+}
+
+.landmark-hero-overlay {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding-bottom: 32px;
+	background: linear-gradient(180deg, rgba(15, 20, 27, 0.15) 0%, rgba(15, 20, 27, 0.85) 100%);
+}
+
+.landmark-kicker {
+	color: #ffb347;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	font-size: 13px;
+	margin-bottom: 6px;
+}
+
+.landmark-hero-overlay h1 {
+	color: #fff;
+	font-weight: 700;
+	margin-bottom: 8px;
+}
+
+.landmark-location {
+	color: #e6e6e6;
+	margin: 0;
+}
+
+.landmark-info-grid {
+	margin-bottom: 28px;
+}
+
+.landmark-text-blocks h3 {
+	font-size: 18px;
+	font-weight: 700;
+	margin-top: 22px;
+	margin-bottom: 8px;
+}
+
+.landmark-gallery {
+	margin-top: 32px;
+}
+
+.landmark-gallery-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.landmark-gallery-item {
+	display: block;
+	border-radius: 8px;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+}
+
+.landmark-gallery-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.25s ease;
+}
+
+.landmark-gallery-item:hover img {
+	transform: scale(1.06);
+}
+
+.landmark-map-card {
+	background: #f7f7f9;
+	border-radius: 10px;
+	padding: 18px;
+	margin-bottom: 20px;
+}
+
+.landmark-map-card h4 {
+	margin-bottom: 12px;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.landmark-map-frame {
+	border-radius: 8px;
+	overflow: hidden;
+	margin-bottom: 14px;
+}
+
+.landmark-map-btn {
+	display: block;
+	text-align: center;
+	width: 100%;
+}
+
+.landmark-back-link {
+	display: inline-block;
+}

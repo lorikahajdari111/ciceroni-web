@@ -1,0 +1,58 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Përdoruesit - Ciceroni Admin{% endblock %}
+{% block menu_users_active %}active{% endblock %}
+{% block page_heading %}Përdoruesit{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <div>
+      <h5 class="mb-0">Përdoruesit e regjistruar</h5>
+      <small class="text-muted">Klientët që janë regjistruar në website ({{ users|length }} gjithsej).</small>
+    </div>
+  </div>
+
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Emri i përdoruesit</th>
+          <th>Email</th>
+          <th>Roli</th>
+          <th>Statusi</th>
+          <th>Regjistruar më</th>
+          <th>Hyrja e fundit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td class="fw-semibold">{{ u.username }}</td>
+          <td>{{ u.email|default:"-" }}</td>
+          <td>
+            {% if u.is_superuser %}
+              <span class="badge bg-label-danger">Superadmin</span>
+            {% elif u.is_staff %}
+              <span class="badge bg-label-primary">Admin</span>
+            {% else %}
+              <span class="badge bg-label-secondary">Klient</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if u.is_active %}
+              <span class="badge bg-success">Aktiv</span>
+            {% else %}
+              <span class="badge bg-secondary">Joaktiv</span>
+            {% endif %}
+          </td>
+          <td><small>{{ u.date_joined|date:"d/m/Y H:i" }}</small></td>
+          <td><small>{{ u.last_login|date:"d/m/Y H:i"|default:"Asnjëherë" }}</small></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-muted">Ende s'ka përdorues të regjistruar.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

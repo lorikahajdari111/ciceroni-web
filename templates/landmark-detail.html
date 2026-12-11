@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ landmark.name }} - Ciceroni Dixhital i Gjilanit</title>
+	<link rel="icon" type="image/svg+xml" href="{% static 'assets/img/brand/logo.svg' %}">
+	<link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+	<link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/fonts/themify-icons.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/menu.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/home-capture.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/landmark-detail.css' %}">
+</head>
+
+<body data-spy="scroll" data-offset="80">
+
+
+
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close mt-3">
+				<span class="icon-close2 js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	<header class="site-navbar js-sticky-header site-navbar-target" role="banner">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-12 col-xl-4">
+					<h1 class="mb-0 site-logo"><a href="{% url 'home' %}" style="display:flex;align-items:center;gap:30px;padding-left:50px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.7em;width:auto;flex-shrink:0;" aria-hidden="true">Ciceroni Dixhital i Gjilanit</a></h1>
+				</div>
+				<div class="col-12 col-xl-8 nav-always-visible">
+					<nav class="site-navigation position-relative" role="navigation">
+						<ul class="site-menu main-menu js-clone-nav mr-auto nav-always-visible" style="margin-left: 200px;">
+							<li><a href="{% url 'home' %}" class="nav-link">Ballina</a></li>
+							<li><a class="nav-link" href="{% url 'about' %}">Rreth Nesh</a></li>
+							<li><a class="nav-link" href="{% url 'property' %}">Objektet</a></li>
+							<li><a href="{% url 'gallery' %}">Galeria</a></li>
+							<li><a class="nav-link" href="{% url 'contact' %}">Kontakt</a></li>
+						</ul>
+					</nav>
+				</div>
+				<div class="col-6 d-none ml-md-0 py-3" style="position: relative; top: 3px;">
+					<a href="#" class="site-menu-toggle js-menu-toggle float-right"><span class="icon-menu h3"></span></a>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<section class="landmark-hero" style="{% if landmark.photo %}background-image:url('{{ landmark.photo.url }}');{% endif %}">
+		<div class="landmark-hero-overlay">
+			<div class="container">
+				<p class="landmark-kicker">{{ landmark.category }}</p>
+				<h1>{{ landmark.name }}</h1>
+				<p class="landmark-location"><i class="fa fa-map-marker"></i> {{ landmark.location }}</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8">
+					<div class="capture-info-grid landmark-info-grid">
+						<div><span>Kategoria</span><strong>{{ landmark.category|default:"-" }}</strong></div>
+						<div><span>Viti</span><strong>{{ landmark.year|default:"-" }}</strong></div>
+						<div><span>Orari</span><strong>{{ landmark.hours|default:"-" }}</strong></div>
+						<div><span>Rëndësia</span><strong>{{ landmark.importance|default:"-" }}</strong></div>
+					</div>
+
+					<div class="capture-text-blocks landmark-text-blocks">
+						<h3>Përshkrimi</h3>
+						<p>{{ landmark.description|default:"-"|linebreaksbr }}</p>
+
+						{% if landmark.purpose %}
+						<h3>Qëllimi</h3>
+						<p>{{ landmark.purpose|linebreaksbr }}</p>
+						{% endif %}
+
+						{% if landmark.history %}
+						<h3>Historiku</h3>
+						<p>{{ landmark.history|linebreaksbr }}</p>
+						{% endif %}
+					</div>
+
+					{% if gallery_images %}
+					<div class="landmark-gallery">
+						<h3>Foto nga kënde të ndryshme</h3>
+						<div class="landmark-gallery-grid">
+							{% for img in gallery_images %}
+							<a href="{{ img.image.url }}" target="_blank" class="landmark-gallery-item">
+								<img src="{{ img.image.url }}" alt="{{ landmark.name }}">
+							</a>
+							{% endfor %}
+						</div>
+					</div>
+					{% endif %}
+				</div>
+
+				<div class="col-lg-4">
+					<div class="landmark-map-card">
+						<h4>Lokacioni në hartë</h4>
+						<div class="landmark-map-frame">
+							<iframe
+								src="https://www.google.com/maps?q={{ landmark.search_query|default:landmark.location|urlencode }}&output=embed"
+								width="100%" height="260" style="border:0;" allowfullscreen loading="lazy">
+							</iframe>
+						</div>
+						<a class="capture-btn capture-primary landmark-map-btn"
+							href="https://www.google.com/maps/dir/?api=1&destination={{ landmark.search_query|default:landmark.location|urlencode }}"
+							target="_blank">Merr udhëzime <i class="fa fa-arrow-right"></i></a>
+					</div>
+
+					<a href="{% url 'home' %}" class="capture-link landmark-back-link">&larr; Kthehu te skanimi</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- START FOOTER -->
+	<footer class="footer-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center">
+					<div class="footer_social">
+						<ul>
+							<li><a data-toggle="tooltip" data-placement="top" title="Facebook" href="https://www.facebook.com/GjilanOfficial" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-facebook"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Instagram" href="https://www.instagram.com/gjilankosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-instagram"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Youtube" href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-youtube"></i></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="row footer-padding">
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Kontaktoni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><i class="fa fa-map-marker"></i> <span>Rr. Zija Prishtina, Gjilan, Kosovë</span></li>
+								<li><i class="fa fa-phone"></i> <span>+383 45 000 000</span></li>
+								<li><i class="fa fa-envelope"></i> <span>info@ciceronidixhital.com</span></li>
+								<li><i class="fa fa-clock-o"></i> <span>E Hënë - E Shtunë: 09:00 - 18:00</span></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Faqet</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'home' %}">Ballina</a></li>
+								<li><a href="{% url 'about' %}">Rreth Nesh</a></li>
+								<li><a href="{% url 'property' %}">Objektet</a></li>
+								<li><a href="{% url 'gallery' %}">Galeria</a></li>
+								<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Eksploro Gjilanin</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'gallery' %}">Monumentet</a></li>
+								<li><a href="{% url 'gallery' %}">Kultura</a></li>
+								<li><a href="{% url 'gallery' %}">Edukimi</a></li>
+								<li><a href="{% url 'gallery' %}">Sporti</a></li>
+								<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Ndiqni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'contact' %}">Na Shkruani</a></li>
+								<li><a href="https://www.facebook.com/GjilanOfficial" target="_blank">Facebook</a></li>
+								<li><a href="https://www.instagram.com/gjilankosovo" target="_blank">Instagram</a></li>
+								<li><a href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank">YouTube</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+			<div class="row text-center">
+				<div class="col-lg-12 col-sm-12 col-xs-12 wow zoomIn">
+					<p class="footer_copyright" style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.4em;width:auto;" aria-hidden="true">Ciceroni Dixhital &copy; 2026 All Rights Reserved</p>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</footer>
+	<!-- END FOOTER -->
+
+	<script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+	<script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'assets/js/menu.js' %}"></script>
+</body>
+
+</html>

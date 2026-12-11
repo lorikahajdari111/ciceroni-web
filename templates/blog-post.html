@@ -1,0 +1,334 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+	<!-- SITE TITLE -->
+	<title>Ciceroni Dixhital - Gjilani</title>
+	<!-- Latest Bootstrap min CSS -->
+	<link rel="icon" type="image/svg+xml" href="{% static 'assets/img/brand/logo.svg' %}">
+	<link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+	<!-- Font Awesome CSS -->
+	<link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/fonts/themify-icons.css' %}">
+	<!--- owl carousel Css-->
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.carousel.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.theme.css' %}">
+	<!--fonts icons Css-->
+	<link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}">
+	<!--prettyPhoto css-->
+	<link href="{% static 'assets/css/prettyPhoto.css' %}" rel="stylesheet">
+	<!-- animate CSS -->
+	<link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+	<!-- Slick css -->
+	<link rel="stylesheet" href="{% static 'assets/css/slick.css' %}	">
+	<!-- Style CSS -->
+	<link rel="stylesheet" href="{% static 'assets/css/menu.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+	<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+	<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+	<!--[if lt IE 9]>
+		  <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+		  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+		<![endif]-->
+</head>
+
+<body data-spy="scroll" data-offset="80">
+
+	
+
+	<!-- START PRELOADER -->
+	<div class="preloader">
+		<div class="status">
+			<div class="status-mes"></div>
+		</div>
+	</div>
+	<!-- END PRELOADER -->
+
+	<!-- START NAVBAR -->
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close mt-3">
+				<span class="icon-close2 js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	<header class="site-navbar js-sticky-header site-navbar-target" role="banner">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-12 col-xl-4">
+					<h1 class="mb-0 site-logo"><a href="{% url 'home' %}" style="display:flex;align-items:center;gap:30px;padding-left:50px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.7em;width:auto;flex-shrink:0;" aria-hidden="true">Ciceroni Dixhital i Gjilanit</a></h1>
+				</div>
+				<div class="col-12 col-xl-8 nav-always-visible">
+					<nav class="site-navigation position-relative" role="navigation">
+						<ul class="site-menu main-menu js-clone-nav mr-auto nav-always-visible" style="margin-left: 200px;">
+							<li><a class="nav-link" href="{% url 'home' %}">Ballina</a></li>
+							<li><a class="nav-link" href="{% url 'about' %}">Rreth Nesh</a></li>
+							<li><a href="{% url 'property' %}" class="nav-link">Objektet</a></li>
+							<li><a href="{% url 'gallery' %}">Galeria</a></li>
+							<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							<li><a class="nav-link" href="{% url 'contact' %}">Kontakt</a></li>
+                            {% if request.user.is_authenticated %}
+                                {% if request.user.is_staff %}
+                                    <li><a class="nav-link" href="{% url 'dashboard_home' %}"><i class="fa fa-tachometer"></i> Dashboard</a></li>
+                                {% endif %}
+                                <li><a class="nav-link" href="{% url 'logout' %}">Dil</a></li>
+                            {% else %}
+                                <li><a class="nav-link" href="{% url 'login' %}">Identifikohu</a></li>
+                                <li><a class="nav-link" href="{% url 'register' %}">Regjistrohu</a></li>
+                            {% endif %}
+                        </ul>
+					</nav>
+				</div>
+				<div class="col-6 d-none ml-md-0 py-3" style="position: relative; top: 3px;">
+					<a href="#" class="site-menu-toggle js-menu-toggle float-right"><span
+							class="icon-menu h3"></span></a>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- END NAVBAR-->
+
+	<!-- START SECTION TOP -->
+	<section class="section-top">
+		<div class="container">
+			<div class="col-lg-10 offset-lg-1 col-xs-12 text-center">
+				<div class="section-top-title wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s"
+					data-wow-offset="0">
+					<h1>Postim Blogu</h1>
+				</div><!-- //.HERO-TEXT -->
+			</div><!--- END COL -->
+		</div><!--- END CONTAINER -->
+	</section>
+	<!-- END SECTION TOP -->
+
+	<section class="blog_post section-padding">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-8 col-sm-12 col-xs-12">
+					<div class="blog_post_left">
+						<div class="home_blog_img">
+							{% if post.image %}
+							<img src="{{ post.image.url }}" class="img-fluid" alt="" />
+							{% else %}
+							<img src="{% static 'assets/img/blog/blog-1.jpg' %}" class="img-fluid" alt="" />
+							{% endif %}
+						</div>
+						<div class="home_blog blog-post-blog">
+							<div class="single_blog_content">
+								<h2>{{ post.title }}</h2>
+								<p><small>By {{ post.author }} | {{ post.created_at|date:"F d, Y" }}</small></p>
+								<p>{{ post.content|linebreaks }}</p>
+							</div>
+						</div>
+					</div>
+					<div class="comments_part">
+						<h3 class="blog_head_title">Comments</h3>
+						{% for comment in comments %}
+						<div class="single_comment">
+							<h4>{{ comment.name }}</h4>
+							<p><small>{{ comment.created_at|date:"F d, Y H:i" }}</small></p>
+							<p>{{ comment.message|linebreaks }}</p>
+						</div><!--- END SINGLE COMMENT -->
+						{% empty %}
+						<p>No comments yet. Be the first to comment!</p>
+						{% endfor %}
+					</div><!--- END COMMENTS PART -->
+					<div class="comment_form">
+						<h3 class="blog_head_title">Add a Comment</h3>
+						{% if messages %}
+						<div class="alert alert-info">
+							{% for message in messages %}
+							{{ message }}
+							{% endfor %}
+						</div>
+						{% endif %}
+						{% if request.user.is_authenticated %}
+						<form class="form" name="enq" method="post" action="">
+							{% csrf_token %}
+							<div class="row">
+								<div class="form-group col-md-6">
+									<input type="text" name="name" class="form-control" id="first-name"
+										placeholder="Emri" required="required">
+								</div>
+								<div class="form-group col-md-6">
+									<input type="email" name="email" class="form-control" id="email" placeholder="Email"
+										required="required">
+								</div>
+								<div class="form-group col-md-12 mbnone">
+									<textarea rows="6" name="message" class="form-control" id="description"
+										placeholder="Mesazhi juaj" required="required"></textarea>
+								</div>
+								<div class="form-group col-md-12">
+									<div class="form-check">
+										<input type="checkbox" class="form-check-input" id="public-comment" checked>
+										<label class="form-check-label" for="public-comment">
+											A dëshironi që komenti juaj të bëhet publik? Po - do të aprovohet nga admini dhe do të shfaqet në faqen e blogut.
+										</label>
+									</div>
+								</div>
+								<div class="col-md-12">
+									<div class="actions">
+										<input type="submit" value="Dërgo mesazhin" name="submit" id="submitButton"
+											class="btn btn-lg btn-blog-bg" title="Dërgo Mesazhin!" />
+									</div>
+								</div>
+							</div>
+						</form>
+						{% else %}
+						<p>Duhet të <a href="{% url 'login' %}?next={{ request.path }}">hyni</a> ose të <a href="{% url 'register' %}">regjistroheni</a> për të shkruar një koment.</p>
+						{% endif %}
+					</div><!--- END COMMENT FORM -->
+				</div><!--- END COL -->
+				<div class="col-md-4 col-sm-12 col-xs-12">
+					<div class="search wow fadeInRight">
+						<input type="text" class="form-control" placeholder="Kërko një lajm ose aktivitet...">
+					</div>
+					<div class="categories wow fadeInRight">
+						<h4 class="blog_sidebar_title">Kategoritë</h4>
+						<ul>
+							{% for cat, count in categories %}
+							<li><a href="{% url 'blog' %}?category={{ cat|urlencode }}"><i class="fa fa-caret-right"></i> {{ cat }} ({{ count }})</a></li>
+							{% empty %}
+							<li><span style="color:#888;font-size:13px;">Nuk ka ende kategori.</span></li>
+							{% endfor %}
+						</ul>
+					</div>
+					<div class="advertisement_post wow fadeInRight">
+						<h4 class="blog_sidebar_title">Reklamë</h4>
+						<a href="#"><img src="/media/Gjilan/reklame.avif" class="img-responsive" alt="" style="width:100%;height:auto;" /></a>
+					</div>
+					<div class="video_post wow fadeInRight">
+						<h4 class="blog_sidebar_title">Video Tur i Gjilanit</h4>
+						<iframe src="https://www.youtube.com/embed/_R7qAWQ8s0A" width="100%" height="200" style="border:0;" allowfullscreen loading="lazy"></iframe>
+					</div>
+					<div class="tag">
+						<h4 class="blog_sidebar_title">Kategoritë Popullore</h4>
+						{% for cat, count in categories %}
+						<a href="{% url 'blog' %}?category={{ cat|urlencode }}">{{ cat }}</a>
+						{% empty %}
+						<span style="color:#888;font-size:13px;">Nuk ka ende tags.</span>
+						{% endfor %}
+					</div>
+				</div><!--- END COL -->
+			</div>
+		</div>
+	</section>
+
+
+	<!-- START FOOTER -->
+	<footer class="footer-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center">
+					<div class="footer_social">
+						<ul>
+							<li><a data-toggle="tooltip" data-placement="top" title="Facebook" href="https://www.facebook.com/GjilanOfficial" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-facebook"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Instagram" href="https://www.instagram.com/gjilankosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-instagram"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Youtube" href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-youtube"></i></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="row footer-padding">
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Kontaktoni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><i class="fa fa-map-marker"></i> <span>Rr. Zija Prishtina, Gjilan, Kosovë</span></li>
+								<li><i class="fa fa-phone"></i> <span>+383 45 000 000</span></li>
+								<li><i class="fa fa-envelope"></i> <span>info@ciceronidixhital.com</span></li>
+								<li><i class="fa fa-clock-o"></i> <span>E Hënë - E Shtunë: 09:00 - 18:00</span></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Faqet</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'home' %}">Ballina</a></li>
+								<li><a href="{% url 'about' %}">Rreth Nesh</a></li>
+								<li><a href="{% url 'property' %}">Objektet</a></li>
+								<li><a href="{% url 'gallery' %}">Galeria</a></li>
+								<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Eksploro Gjilanin</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'gallery' %}">Monumentet</a></li>
+								<li><a href="{% url 'gallery' %}">Kultura</a></li>
+								<li><a href="{% url 'gallery' %}">Edukimi</a></li>
+								<li><a href="{% url 'gallery' %}">Sporti</a></li>
+								<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Ndiqni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'contact' %}">Na Shkruani</a></li>
+								<li><a href="https://www.facebook.com/GjilanOfficial" target="_blank">Facebook</a></li>
+								<li><a href="https://www.instagram.com/gjilankosovo" target="_blank">Instagram</a></li>
+								<li><a href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank">YouTube</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+			<div class="row text-center">
+				<div class="col-lg-12 col-sm-12 col-xs-12 wow zoomIn">
+					<p class="footer_copyright" style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.4em;width:auto;" aria-hidden="true">Ciceroni Dixhital &copy; 2026 All Rights Reserved</p>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</footer>
+	<!-- END FOOTER -->
+
+	<!-- Latest jQuery -->
+	<script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+	<!-- Latest compiled and minified Bootstrap -->
+	<script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+	<!-- modernizer JS -->
+	<script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}"></script>
+	<!-- Menu js -->
+	<script src="{% static 'assets/js/menu.js' %}"></script>
+	<script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+	<!-- scrolltopcontrol js -->
+	<script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+	<!-- WOW - Reveal Animations When You Scroll -->
+	<script src="{% static 'assets/js/wow.min.js' %}"></script>
+	<!-- scripts js -->
+	<script src="{% static 'assets/js/scripts.js' %}"></script>
+</body>
+
+</html>

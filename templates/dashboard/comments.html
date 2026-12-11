@@ -1,0 +1,243 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Comments - Ciceroni Admin{% endblock %}
+{% block menu_comments_active %}active{% endblock %}
+{% block page_heading %}Comments{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <div>
+      <h5 class="mb-0">Comments</h5>
+      <small class="text-muted">Manage and moderate user comments on blog posts.</small>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-outline-danger" onclick="bulkDelete()">Delete Selected</button>
+      <button type="button" class="btn btn-success" onclick="bulkApprove()">Approve Selected</button>
+    </div>
+  </div>
+
+  <div id="comments-alert" class="alert alert-danger m-3" style="display:none;"></div>
+  <div id="comments-success" class="alert alert-success m-3" style="display:none;"></div>
+
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width: 40px;">
+            <input type="checkbox" id="select-all-comments" onchange="toggleSelectAll()">
+          </th>
+          <th>Author</th>
+          <th>Comment</th>
+          <th>Blog Post</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="comments-table-body">
+        <tr><td colspan="7" class="text-muted">Loading&hellip;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const API_URL = '/api/comments/';
+  const csrfToken = '{{ csrf_token }}';
+  let currentComments = [];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    loadComments();
+  });
+
+  function showAlert(message, isSuccess = false) {
+    const errorBox = document.getElementById('comments-alert');
+    const successBox = document.getElementById('comments-success');
+    if (isSuccess) {
+      successBox.textContent = message;
+      successBox.style.display = 'block';
+      errorBox.style.display = 'none';
+    } else {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+      successBox.style.display = 'none';
+    }
+  }
+
+  function hideAlerts() {
+    document.getElementById('comments-alert').style.display = 'none';
+    document.getElementById('comments-success').style.display = 'none';
+  }
+
+  function loadComments() {
+    fetch(API_URL, { credentials: 'same-origin' })
+      .then((response) => {
+        if (!response.ok) throw new Error('Request failed with status ' + response.status);
+        return response.json();
+      })
+      .then((data) => {
+        currentComments = data;
+        renderTable(data);
+      })
+      .catch((error) => {
+        showAlert('Could not load comments: ' + error.message);
+      });
+  }
+
+  function renderTable(comments) {
+    const body = document.getElementById('comments-table-body');
+    if (!comments.length) {
+      body.innerHTML = '<tr><td colspan="7" class="text-muted">No comments yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = comments
+      .map(
+        (comment) => `
+        <tr>
+          <td>
+            <input type="checkbox" class="comment-checkbox" value="${comment.pk}">
+          </td>
+          <td>
+            <div>
+              <span class="fw-semibold">${escapeHtml(comment.name)}</span>
+              <br>
+              <small class="text-muted">${escapeHtml(comment.email)}</small>
+            </div>
+          </td>
+          <td>
+            <div style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">
+              ${escapeHtml(comment.message)}
+            </div>
+          </td>
+          <td>${escapeHtml(comment.blog_post_title || '-')}</td>
+          <td>
+            ${comment.is_approved 
+              ? '<span class="badge bg-success">Approved</span>' 
+              : '<span class="badge bg-warning">Pending</span>'}
+          </td>
+          <td><small>${new Date(comment.created_at).toLocaleDateString()}</small></td>
+          <td>
+            ${!comment.is_approved 
+              ? `<button class="btn btn-sm btn-success me-1" onclick="approveComment(${comment.pk})">Approve</button>` 
+              : ''}
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteComment(${comment.pk})">Delete</button>
+          </td>
+        </tr>`
+      )
+      .join('');
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function toggleSelectAll() {
+    const selectAll = document.getElementById('select-all-comments');
+    const checkboxes = document.querySelectorAll('.comment-checkbox');
+    checkboxes.forEach(cb => cb.checked = selectAll.checked);
+  }
+
+  function getSelectedIds() {
+    const checkboxes = document.querySelectorAll('.comment-checkbox:checked');
+    return Array.from(checkboxes).map(cb => parseInt(cb.value));
+  }
+
+  function bulkApprove() {
+    const ids = getSelectedIds();
+    if (!ids.length) {
+      showAlert('Please select at least one comment to approve.');
+      return;
+    }
+    if (!window.confirm(`Approve ${ids.length} comment(s)?`)) return;
+
+    Promise.all(ids.map(id => 
+      fetch(`${API_URL}${id}/`, {
+        method: 'PATCH',
+        headers: { 
+          'X-CSRFToken': csrfToken,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ is_approved: true }),
+        credentials: 'same-origin',
+      })
+    ))
+    .then(() => {
+      showAlert(`${ids.length} comment(s) approved successfully.`, true);
+      document.getElementById('select-all-comments').checked = false;
+      loadComments();
+    })
+    .catch((error) => {
+      showAlert('Could not approve comments: ' + error.message);
+    });
+  }
+
+  function bulkDelete() {
+    const ids = getSelectedIds();
+    if (!ids.length) {
+      showAlert('Please select at least one comment to delete.');
+      return;
+    }
+    if (!window.confirm(`Delete ${ids.length} comment(s)? This cannot be undone.`)) return;
+
+    Promise.all(ids.map(id => 
+      fetch(`${API_URL}${id}/`, {
+        method: 'DELETE',
+        headers: { 'X-CSRFToken': csrfToken },
+        credentials: 'same-origin',
+      })
+    ))
+    .then(() => {
+      showAlert(`${ids.length} comment(s) deleted successfully.`, true);
+      document.getElementById('select-all-comments').checked = false;
+      loadComments();
+    })
+    .catch((error) => {
+      showAlert('Could not delete comments: ' + error.message);
+    });
+  }
+
+  function approveComment(pk) {
+    if (!window.confirm('Approve this comment?')) return;
+    
+    fetch(`${API_URL}${pk}/`, {
+      method: 'PATCH',
+      headers: { 
+        'X-CSRFToken': csrfToken,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ is_approved: true }),
+      credentials: 'same-origin',
+    })
+    .then((response) => {
+      if (!response.ok) throw new Error('Request failed');
+      showAlert('Comment approved successfully.', true);
+      loadComments();
+    })
+    .catch((error) => {
+      showAlert('Could not approve comment: ' + error.message);
+    });
+  }
+
+  function deleteComment(pk) {
+    if (!window.confirm('Delete this comment? This cannot be undone.')) return;
+    
+    fetch(`${API_URL}${pk}/`, {
+      method: 'DELETE',
+      headers: { 'X-CSRFToken': csrfToken },
+      credentials: 'same-origin',
+    })
+    .then((response) => {
+      if (!response.ok && response.status !== 204) throw new Error('Request failed');
+      showAlert('Comment deleted successfully.', true);
+      loadComments();
+    })
+    .catch((error) => {
+      showAlert('Could not delete comment: ' + error.message);
+    });
+  }
+</script>
+{% endblock %}

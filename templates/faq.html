@@ -1,0 +1,478 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ciceroni Dixhital i Gjilanit | Pyetjet e Shpeshta</title>
+	<link rel="icon" type="image/svg+xml" href="{% static 'assets/img/brand/logo.svg' %}">
+	<link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+	<link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/fonts/themify-icons.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.carousel.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.theme.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}">
+	<link href="{% static 'assets/css/prettyPhoto.css' %}" rel="stylesheet">
+	<link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/menu.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+
+	<style>
+		.faq-section {
+			padding: 80px 0;
+			background: #f8f9fa;
+		}
+		.faq-section .section-title h2 {
+			font-size: 2rem;
+			font-weight: 700;
+			color: #2d3142;
+			margin-bottom: 8px;
+		}
+		.faq-section .section-title p {
+			color: #6c757d;
+			font-size: 1rem;
+		}
+		.faq-section .section-title .divider {
+			width: 60px;
+			height: 4px;
+			background: #ef233c;
+			margin: 12px auto 40px;
+			border-radius: 2px;
+		}
+		.faq-accordion .card {
+			border: none;
+			border-radius: 10px !important;
+			box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+			margin-bottom: 16px;
+			overflow: hidden;
+			transition: box-shadow 0.2s;
+		}
+		.faq-accordion .card:hover {
+			box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+		}
+		.faq-accordion .card-header {
+			background: #fff;
+			border-bottom: none;
+			padding: 0;
+		}
+		.faq-accordion .btn-question {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			width: 100%;
+			padding: 20px 24px;
+			font-size: 1.05rem;
+			font-weight: 600;
+			color: #2d3142;
+			text-align: left;
+			background: transparent;
+			border: none;
+			cursor: pointer;
+			transition: color 0.2s;
+			text-decoration: none;
+		}
+		.faq-accordion .btn-question:hover,
+		.faq-accordion .btn-question[aria-expanded="true"] {
+			color: #ef233c;
+		}
+		.faq-accordion .btn-question .faq-icon {
+			flex-shrink: 0;
+			width: 32px;
+			height: 32px;
+			border-radius: 50%;
+			background: #f1f3f5;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-left: 16px;
+			transition: background 0.2s, transform 0.3s;
+		}
+		.faq-accordion .btn-question[aria-expanded="true"] .faq-icon {
+			background: #ef233c;
+			transform: rotate(45deg);
+		}
+		.faq-accordion .btn-question[aria-expanded="true"] .faq-icon i {
+			color: #fff;
+		}
+		.faq-accordion .btn-question .faq-icon i {
+			color: #6c757d;
+			font-size: 14px;
+		}
+		.faq-accordion .card-body {
+			padding: 18px 24px 24px;
+			color: #555;
+			font-size: 0.97rem;
+			line-height: 1.8;
+			border-top: 1px solid #f1f3f5;
+		}
+		.faq-number {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			background: #ef233c;
+			color: #fff;
+			font-size: 12px;
+			font-weight: 700;
+			margin-right: 12px;
+			flex-shrink: 0;
+		}
+		.faq-empty {
+			text-align: center;
+			padding: 60px 20px;
+			color: #adb5bd;
+		}
+		.faq-empty i { font-size: 48px; margin-bottom: 16px; display: block; }
+		.faq-contact-strip {
+			background: #2d3142;
+			color: #fff;
+			padding: 48px 0;
+			text-align: center;
+		}
+		.faq-contact-strip h4 { font-size: 1.4rem; font-weight: 600; margin-bottom: 10px; }
+		.faq-contact-strip p { color: rgba(255,255,255,0.75); margin-bottom: 24px; }
+		.faq-contact-strip .btn-contact {
+			display: inline-block;
+			background: #ef233c;
+			color: #fff;
+			padding: 12px 32px;
+			border-radius: 4px;
+			font-weight: 600;
+			text-decoration: none;
+			transition: background 0.2s;
+		}
+		.faq-contact-strip .btn-contact:hover { background: #c81d34; color: #fff; text-decoration: none; }
+	</style>
+</head>
+
+<body data-spy="scroll" data-offset="80">
+
+	<!-- START PRELOADER -->
+	<div class="preloader">
+		<div class="status"><div class="status-mes"></div></div>
+	</div>
+	<!-- END PRELOADER -->
+
+	<!-- START NAVBAR -->
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close mt-3">
+				<span class="icon-close2 js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	<header class="site-navbar js-sticky-header site-navbar-target" role="banner">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-12 col-xl-4">
+					<h1 class="mb-0 site-logo"><a href="{% url 'home' %}" style="display:flex;align-items:center;gap:30px;padding-left:50px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.7em;width:auto;flex-shrink:0;" aria-hidden="true">Ciceroni Dixhital i Gjilanit</a></h1>
+				</div>
+				<div class="col-12 col-xl-8 nav-always-visible">
+					<nav class="site-navigation position-relative" role="navigation">
+						<ul class="site-menu main-menu js-clone-nav mr-auto nav-always-visible" style="margin-left: 200px;">
+							<li><a class="nav-link" href="{% url 'home' %}" style="font-size: 14px;">Ballina</a></li>
+							<li class="active"><a href="{% url 'faq' %}" style="font-size: 14px;">Pyetjet e Shpeshta</a></li>
+							<li><a class="nav-link" href="{% url 'about' %}" style="font-size: 14px;">Rreth Nesh</a></li>
+							<li><a href="{% url 'property' %}" class="nav-link" style="font-size: 14px;">Objektet</a></li>
+							<li><a href="{% url 'gallery' %}" style="font-size: 14px;">Galeria</a></li>
+							<li><a href="{% url 'blog' %}" style="font-size: 14px;">Lajme &amp; Aktivitete</a></li>
+							<li><a class="nav-link" href="{% url 'contact' %}" style="font-size: 14px;">Kontakt</a></li>
+							{% if request.user.is_authenticated %}
+								{% if request.user.is_staff %}
+									<li><a class="nav-link" href="{% url 'dashboard_home' %}" style="font-size: 14px;"><i class="fa fa-tachometer"></i> Dashboard</a></li>
+								{% endif %}
+								<li><a class="nav-link" href="{% url 'logout' %}" style="font-size: 14px;">Dil</a></li>
+							{% else %}
+								<li><a class="nav-link" href="{% url 'login' %}" style="font-size: 14px;">Identifikohu</a></li>
+								<li><a class="nav-link" href="{% url 'register' %}" style="font-size: 14px;">Regjistrohu</a></li>
+							{% endif %}
+						</ul>
+					</nav>
+				</div>
+				<div class="col-6 d-none ml-md-0 py-3" style="position: relative; top: 3px;">
+					<a href="#" class="site-menu-toggle js-menu-toggle float-right"><span class="icon-menu h3"></span></a>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- END NAVBAR -->
+
+	<!-- START SECTION TOP -->
+	<section class="section-top">
+		<div class="container">
+			<div class="col-lg-10 offset-lg-1 col-xs-12 text-center">
+				<div class="section-top-title wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s" data-wow-offset="0">
+					<h1>Pyetjet e Shpeshta</h1>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- END SECTION TOP -->
+
+	<!-- START FAQ -->
+	<section class="faq-section">
+		<div class="container">
+			<div class="section-title text-center wow zoomIn">
+				<h2>Pyetjet e Shpeshta (FAQ)</h2>
+				<div class="divider"></div>
+				<p>Gjeni përgjigjet për pyetjet më të bëra nga vizitorët dhe turistët e Gjilanit.</p>
+			</div>
+
+			{% if faqs %}
+			<div class="row justify-content-center">
+				<div class="col-lg-10">
+					<div id="faqAccordion" class="faq-accordion">
+						{% for faq in faqs %}
+						<div class="card wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="{{ forloop.counter0 }}00ms">
+							<div class="card-header" id="heading{{ faq.pk }}">
+								<button
+									class="btn-question"
+									data-toggle="collapse"
+									data-target="#collapse{{ faq.pk }}"
+									aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+									aria-controls="collapse{{ faq.pk }}">
+									<span style="display:flex;align-items:center;">
+										<span class="faq-number">{{ forloop.counter }}</span>
+										{{ faq.question }}
+									</span>
+									<span class="faq-icon">
+										<i class="fa fa-plus"></i>
+									</span>
+								</button>
+							</div>
+							<div id="collapse{{ faq.pk }}"
+								class="collapse {% if forloop.first %}show{% endif %}"
+								aria-labelledby="heading{{ faq.pk }}"
+								data-parent="#faqAccordion">
+								<div class="card-body">
+									{{ faq.answer }}
+									{% if faq.contact_email or faq.contact_phone %}
+									<div class="mt-3 pt-3" style="border-top:1px solid #f1f3f5;">
+										<small class="text-muted">Kontakto për më shumë informacion:</small>
+										<div class="mt-2">
+											{% if faq.contact_email %}
+											<a href="mailto:{{ faq.contact_email }}" class="btn btn-sm btn-outline-primary me-2">
+												<i class="fa fa-envelope"></i> Email
+											</a>
+											{% endif %}
+											{% if faq.contact_phone %}
+											<a href="tel:{{ faq.contact_phone }}" class="btn btn-sm btn-outline-success">
+												<i class="fa fa-phone"></i> Telefoni
+											</a>
+											{% endif %}
+										</div>
+									</div>
+									{% endif %}
+								</div>
+							</div>
+						</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+			{% else %}
+			<div class="faq-empty wow fadeIn">
+				<i class="fa fa-question-circle-o"></i>
+				<p>Aktualisht nuk ka pyetje të shpeshta të disponueshme. Kontaktoni me ne direkt!</p>
+			</div>
+			{% endif %}
+		</div>
+	</section>
+	<!-- END FAQ -->
+
+	<!-- ASK A QUESTION -->
+	<section class="faq-section" style="background:#fff;padding-top:0;">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-lg-8">
+
+					{% if messages %}
+					<div class="mb-4">
+						{% for message in messages %}
+						<div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+						{% endfor %}
+					</div>
+					{% endif %}
+
+					{% if my_pending %}
+					<div class="card mb-4" style="border:none;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+						<div class="card-body">
+							<h5 class="mb-3"><i class="fa fa-clock-o"></i> Pyetjet tuaja në pritje të përgjigjes</h5>
+							{% for p in my_pending %}
+							<div class="mb-2 pb-2" style="border-bottom:1px solid #f1f3f5;">
+								<strong>{{ p.question }}</strong>
+								<div><small class="text-muted">Dërguar më {{ p.created_at|date:"d/m/Y H:i" }} — pret përgjigjen.</small></div>
+							</div>
+							{% endfor %}
+						</div>
+					</div>
+					{% endif %}
+
+					<div class="card" style="border:none;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,0.07);">
+						<div class="card-body">
+							<h4 class="mb-2">Keni një pyetje/paqartësi tjetër?</h4>
+							{% if request.user.is_authenticated %}
+							<p class="text-muted mb-3">Na dërgoni pyetjen tuaj — do t'i përgjigjemi dhe do ta shfaqim këtu si FAQ e re.</p>
+							<form method="post" action="{% url 'faq_submit' %}">
+								{% csrf_token %}
+								<div class="form-group mb-3">
+									<textarea name="question" class="form-control" rows="3" placeholder="Shkruani pyetjen tuaj këtu..." required></textarea>
+								</div>
+								<div class="form-group mb-3">
+									<label class="form-label text-muted small">Dëshironi të kontaktoheni për përgjigjen? (Opsionale)</label>
+									<div class="row">
+										<div class="col-md-6 mb-2">
+											<input type="email" name="contact_email" class="form-control" placeholder="Email për kontakt">
+										</div>
+										<div class="col-md-6 mb-2">
+											<input type="text" name="contact_phone" class="form-control" placeholder="Numër telefoni">
+										</div>
+									</div>
+									<small class="text-muted">Lëreni bosh nëse doni që përgjigja të shfaqet vetëm në faqen publike.</small>
+								</div>
+								<button type="submit" class="btn btn-contact mt-2" style="border:none;">Dërgo Pyetjen</button>
+							</form>
+							{% else %}
+							<p class="text-muted mb-0">
+								Duhet të <a href="{% url 'login' %}?next={{ request.path }}">hyni</a> ose të <a href="{% url 'register' %}">regjistroheni</a> për të dërguar një pyetje të re.
+							</p>
+							{% endif %}
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- END ASK A QUESTION -->
+
+	<!-- CONTACT STRIP -->
+	<section class="faq-contact-strip">
+		<div class="container">
+			<h4>Nuk gjetet përgjigjen e pyetjes tuaj?</h4>
+			<p>Ekipi ynë është gjithmonë i gatshëm t'ju ndihmojë. Na dërgoni një mesazh!</p>
+			<a href="{% url 'contact' %}" class="btn-contact">
+				<i class="fa fa-envelope-o"></i> &nbsp;Na Kontaktoni
+			</a>
+		</div>
+	</section>
+
+	<!-- START FOOTER -->
+	<footer class="footer-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center">
+					<div class="footer_social">
+						<ul>
+							<li><a data-toggle="tooltip" data-placement="top" title="Facebook" href="https://www.facebook.com/GjilanOfficial" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-facebook"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Instagram" href="https://www.instagram.com/gjilankosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-instagram"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Youtube" href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-youtube"></i></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="row footer-padding">
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Kontaktoni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><i class="fa fa-map-marker"></i> <span>Rr. Zija Prishtina, Gjilan, Kosovë</span></li>
+								<li><i class="fa fa-phone"></i> <span>+383 45 000 000</span></li>
+								<li><i class="fa fa-envelope"></i> <span>info@ciceronidixhital.com</span></li>
+								<li><i class="fa fa-clock-o"></i> <span>E Hënë - E Shtunë: 09:00 - 18:00</span></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Faqet</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'home' %}">Ballina</a></li>
+								<li><a href="{% url 'about' %}">Rreth Nesh</a></li>
+								<li><a href="{% url 'property' %}">Objektet</a></li>
+								<li><a href="{% url 'gallery' %}">Galeria</a></li>
+								<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Eksploro Gjilanin</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'gallery' %}">Monumentet</a></li>
+								<li><a href="{% url 'gallery' %}">Kultura</a></li>
+								<li><a href="{% url 'gallery' %}">Edukimi</a></li>
+								<li><a href="{% url 'gallery' %}">Sporti</a></li>
+								<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Ndiqni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'contact' %}">Na Shkruani</a></li>
+								<li><a href="https://www.facebook.com/GjilanOfficial" target="_blank">Facebook</a></li>
+								<li><a href="https://www.instagram.com/gjilankosovo" target="_blank">Instagram</a></li>
+								<li><a href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank">YouTube</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+			<div class="row text-center">
+				<div class="col-lg-12 col-sm-12 col-xs-12 wow zoomIn">
+					<p class="footer_copyright" style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.4em;width:auto;" aria-hidden="true">Ciceroni Dixhital &copy; 2026 All Rights Reserved</p>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</footer>
+	<!-- END FOOTER -->
+
+	<script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+	<script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}"></script>
+	<script src="{% static 'assets/owlcarousel/js/owl.carousel.min.js' %}"></script>
+	<script src="{% static 'assets/js/menu.js' %}"></script>
+	<script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+	<script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+	<script src="{% static 'assets/js/wow.min.js' %}"></script>
+	<script src="{% static 'assets/js/scripts.js' %}"></script>
+
+	<script>
+		$(document).ready(function () {
+			new WOW().init();
+			// Ndrysho ikonën Plus → X kur hapet accordion
+			$('#faqAccordion').on('show.bs.collapse', function (e) {
+				var btn = $('[data-target="#' + e.target.id + '"]');
+				btn.attr('aria-expanded', 'true');
+			}).on('hide.bs.collapse', function (e) {
+				var btn = $('[data-target="#' + e.target.id + '"]');
+				btn.attr('aria-expanded', 'false');
+			});
+		});
+	</script>
+</body>
+</html>

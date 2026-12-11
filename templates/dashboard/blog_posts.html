@@ -1,0 +1,253 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Blog Posts - Ciceroni Admin{% endblock %}
+{% block menu_blog_active %}active{% endblock %}
+{% block page_heading %}Blog Posts{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <div>
+      <h5 class="mb-0">Blog Posts</h5>
+      <small class="text-muted">Menaxho lajmet dhe artikujt e faqes.</small>
+    </div>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#blogModal" onclick="openCreateModal()">
+      <i class="bx bx-plus me-1"></i> Shto Post
+    </button>
+  </div>
+
+  <div id="blog-alert" class="alert alert-danger m-3" style="display:none;"></div>
+
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Titulli</th>
+          <th>Autori</th>
+          <th>Kategoria</th>
+          <th>Statusi</th>
+          <th>Data</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="blog-table-body">
+        <tr><td colspan="6" class="text-muted">Duke ngarkuar&hellip;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal fade" id="blogModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="blog-form" enctype="multipart/form-data">
+        <div class="modal-header">
+          <h5 class="modal-title" id="blog-modal-title">Shto Post</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="blog-form-error" class="alert alert-danger" style="display:none;"></div>
+          <input type="hidden" id="blog-pk" value="" />
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Titulli *</label>
+              <input type="text" class="form-control" id="blog-title" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Autori</label>
+              <input type="text" class="form-control" id="blog-author" value="Admin" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Kategoria</label>
+              <input type="text" class="form-control" id="blog-category" placeholder="Lajme, Kultura, Sport..." />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Përshkrimi i shkurtër (excerpt)</label>
+              <input type="text" class="form-control" id="blog-excerpt" placeholder="Një fjali përshkruese..." />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Përmbajtja *</label>
+              <textarea class="form-control" id="blog-content" rows="8" required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Foto kryesore</label>
+              <input type="file" class="form-control" id="blog-image" accept="image/*" />
+              <img id="blog-image-preview" src="" alt="" class="mt-2 rounded d-none" style="height:100px;width:100px;object-fit:cover;" />
+            </div>
+            <div class="col-12">
+              <div class="form-check form-switch mt-1">
+                <input class="form-check-input" type="checkbox" id="blog-published" checked />
+                <label class="form-check-label" for="blog-published">I publikuar</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Anulo</button>
+          <button type="submit" class="btn btn-primary" id="blog-save-btn">Ruaj</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const API_URL = '/api/blog-posts/';
+  const csrfToken = '{{ csrf_token }}';
+  let blogModal;
+  let currentPosts = [];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    blogModal = new bootstrap.Modal(document.getElementById('blogModal'));
+    loadPosts();
+    document.getElementById('blog-form').addEventListener('submit', savePost);
+    document.getElementById('blog-image').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById('blog-image-preview');
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove('d-none');
+      }
+    });
+  });
+
+  function showAlert(msg) {
+    const box = document.getElementById('blog-alert');
+    box.textContent = msg;
+    box.style.display = 'block';
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text || '';
+    return div.innerHTML;
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return d.toLocaleDateString('sq-AL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+
+  function loadPosts() {
+    fetch(API_URL, { credentials: 'same-origin' })
+      .then(r => { if (!r.ok) throw new Error('Status ' + r.status); return r.json(); })
+      .then(data => { currentPosts = data; renderTable(data); })
+      .catch(err => showAlert('Nuk mund të ngarkohen postimet: ' + err.message));
+  }
+
+  function renderTable(posts) {
+    const body = document.getElementById('blog-table-body');
+    if (!posts.length) {
+      body.innerHTML = '<tr><td colspan="6" class="text-muted">Asnjë postim akoma. Kliko "Shto Post" për të krijuar të parin.</td></tr>';
+      return;
+    }
+    body.innerHTML = posts.map(p => `
+      <tr>
+        <td>
+          <div class="d-flex align-items-center">
+            ${p.image
+              ? `<img src="${p.image}" class="rounded me-2" style="width:36px;height:36px;object-fit:cover;">`
+              : `<span class="avatar avatar-sm me-2"><span class="avatar-initial rounded bg-label-info"><i class="bx bx-news"></i></span></span>`}
+            <span class="fw-semibold">${escapeHtml(p.title)}</span>
+          </div>
+        </td>
+        <td>${escapeHtml(p.author)}</td>
+        <td>${escapeHtml(p.category)}</td>
+        <td>
+          ${p.is_published
+            ? '<span class="badge bg-label-success">Publikuar</span>'
+            : '<span class="badge bg-label-secondary">Draft</span>'}
+        </td>
+        <td>${formatDate(p.created_at)}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-primary me-1" onclick="openEditModal(${p.pk})">Ndrysho</button>
+          <button class="btn btn-sm btn-outline-danger" onclick="deletePost(${p.pk})">Fshi</button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function openCreateModal() {
+    document.getElementById('blog-modal-title').textContent = 'Shto Post';
+    document.getElementById('blog-form').reset();
+    document.getElementById('blog-pk').value = '';
+    document.getElementById('blog-author').value = 'Admin';
+    document.getElementById('blog-published').checked = true;
+    document.getElementById('blog-image-preview').classList.add('d-none');
+    document.getElementById('blog-form-error').style.display = 'none';
+  }
+
+  function openEditModal(pk) {
+    const post = currentPosts.find(p => p.pk === pk);
+    if (!post) return;
+    document.getElementById('blog-modal-title').textContent = 'Ndrysho Post';
+    document.getElementById('blog-form-error').style.display = 'none';
+    document.getElementById('blog-pk').value = post.pk;
+    document.getElementById('blog-title').value = post.title || '';
+    document.getElementById('blog-author').value = post.author || 'Admin';
+    document.getElementById('blog-category').value = post.category || '';
+    document.getElementById('blog-excerpt').value = post.excerpt || '';
+    document.getElementById('blog-content').value = post.content || '';
+    document.getElementById('blog-published').checked = !!post.is_published;
+    document.getElementById('blog-image').value = '';
+    const preview = document.getElementById('blog-image-preview');
+    if (post.image) {
+      preview.src = post.image;
+      preview.classList.remove('d-none');
+    } else {
+      preview.classList.add('d-none');
+    }
+    blogModal.show();
+  }
+
+  function savePost(e) {
+    e.preventDefault();
+    const pk = document.getElementById('blog-pk').value;
+    const formData = new FormData();
+    formData.append('title', document.getElementById('blog-title').value);
+    formData.append('author', document.getElementById('blog-author').value);
+    formData.append('category', document.getElementById('blog-category').value);
+    formData.append('excerpt', document.getElementById('blog-excerpt').value);
+    formData.append('content', document.getElementById('blog-content').value);
+    formData.append('is_published', document.getElementById('blog-published').checked ? 'true' : 'false');
+    const imgFile = document.getElementById('blog-image').files[0];
+    if (imgFile) formData.append('image', imgFile);
+
+    const url = pk ? `${API_URL}${pk}/` : API_URL;
+    const method = pk ? 'PATCH' : 'POST';
+    const btn = document.getElementById('blog-save-btn');
+    btn.disabled = true; btn.textContent = 'Duke ruajtur...';
+
+    fetch(url, {
+      method,
+      headers: { 'X-CSRFToken': csrfToken },
+      body: formData,
+      credentials: 'same-origin',
+    })
+      .then(r => {
+        if (!r.ok) return r.json().then(d => { throw new Error(JSON.stringify(d)); });
+        return r.json();
+      })
+      .then(() => { blogModal.hide(); loadPosts(); })
+      .catch(err => {
+        const box = document.getElementById('blog-form-error');
+        box.textContent = 'Gabim: ' + err.message;
+        box.style.display = 'block';
+      })
+      .finally(() => { btn.disabled = false; btn.textContent = 'Ruaj'; });
+  }
+
+  function deletePost(pk) {
+    if (!window.confirm('Fshi këtë postim? Ky veprim nuk mund të zhbëhet.')) return;
+    fetch(`${API_URL}${pk}/`, {
+      method: 'DELETE',
+      headers: { 'X-CSRFToken': csrfToken },
+      credentials: 'same-origin',
+    })
+      .then(r => { if (!r.ok && r.status !== 204) throw new Error('Status ' + r.status); loadPosts(); })
+      .catch(err => showAlert('Nuk mund të fshihet: ' + err.message));
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,433 @@
+
+
+.site-navbar {
+margin-bottom: 0px;
+z-index: 1999;
+position: absolute;
+top: 0;
+width: 100%; }
+.site-navbar .site-logo {
+position: relative;
+left: 0;
+font-size: 14px; }
+.site-navbar .site-navigation {
+text-align: left;
+}
+.site-navbar .site-navigation .site-menu {
+margin-bottom: 0;
+display: flex;
+flex-wrap: nowrap;
+justify-content: flex-end !important;
+align-items: stretch;
+gap: 0.2rem;
+min-width: 0;
+}
+.site-navbar .site-navigation .site-menu .active {
+color: #35ac39; }
+.site-navbar .site-navigation .site-menu a {
+text-decoration: none !important;
+display: inline-block; }
+.site-navbar .site-navigation .site-menu > li {
+display: inline-block;
+min-width: 0;
+flex-shrink: 1;
+vertical-align: top; }
+.site-navbar .site-navigation .site-menu > li > a {
+	padding: 25px 8px;
+	font-size: 12px;
+	text-transform: capitalize;
+	display: inline-block;
+	text-decoration: none !important;
+	white-space: nowrap;
+	vertical-align: top;
+}
+.site-navbar .site-navigation .site-menu > li > a:hover {
+color: #35ac39; }
+.site-navbar .site-navigation .site-menu > li.social > a {
+padding-left: 5px;
+padding-right: 5px; }
+.site-navbar .site-navigation .site-menu .has-children {
+position: relative; }
+.site-navbar .site-navigation .site-menu .has-children > a {
+position: relative;
+padding-right: 20px; }
+.site-navbar .site-navigation .site-menu .has-children > a:before {
+position: absolute;
+content: "\e313";
+font-size: 16px;
+top: 50%;
+right: 0;
+-webkit-transform: translateY(-50%);
+-ms-transform: translateY(-50%);
+transform: translateY(-50%);
+font-family: 'icomoon'; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown {
+visibility: hidden;
+opacity: 0;
+top: 100%;
+position: absolute;
+text-align: left;
+border-top: 2px solid #35ac39;
+-webkit-box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.1);
+box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.1);
+padding: 0px 0;
+margin-top: 20px;
+margin-left: 0px;
+background: #fff;
+-webkit-transition: 0.2s 0s;
+-o-transition: 0.2s 0s;
+transition: 0.2s 0s; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown.arrow-top {
+position: absolute; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown.arrow-top:before {
+bottom: 100%;
+left: 20%;
+border: solid transparent;
+content: " ";
+height: 0;
+width: 0;
+position: absolute;
+pointer-events: none; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown.arrow-top:before {
+border-color: rgba(136, 183, 213, 0);
+border-bottom-color: #fff;
+border-width: 10px;
+margin-left: -10px; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown a {
+text-transform: none;
+letter-spacing: normal;
+-webkit-transition: 0s all;
+-o-transition: 0s all;
+transition: 0s all;
+color: #000; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown .active {
+color: #35ac39 !important; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown > li {
+list-style: none;
+padding: 0;
+margin: 0;
+min-width: 210px; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown > li > a {
+padding: 9px 20px;
+display: block; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown > li > a:hover {
+background: #eff1f3;
+color: #000; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown > li.has-children > a:before {
+content: "\e315";
+right: 20px; }
+.site-navbar .site-navigation .site-menu .has-children .dropdown > li.has-children > .dropdown, .site-navbar .site-navigation .site-menu .has-children .dropdown > li.has-children > ul {
+left: 100%;
+top: 0; }
+.site-navbar .site-navigation .site-menu .has-children:hover > a, .site-navbar .site-navigation .site-menu .has-children:focus > a, .site-navbar .site-navigation .site-menu .has-children:active > a {
+color: #35ac39; }
+.site-navbar .site-navigation .site-menu .has-children:hover, .site-navbar .site-navigation .site-menu .has-children:focus, .site-navbar .site-navigation .site-menu .has-children:active {
+cursor: pointer; }
+.site-navbar .site-navigation .site-menu .has-children:hover > .dropdown, .site-navbar .site-navigation .site-menu .has-children:focus > .dropdown, .site-navbar .site-navigation .site-menu .has-children:active > .dropdown {
+-webkit-transition-delay: 0s;
+-o-transition-delay: 0s;
+transition-delay: 0s;
+margin-top: 0px;
+visibility: visible;
+opacity: 1; }
+
+.site-mobile-menu {
+width: 300px;
+position: fixed;
+right: 0;
+z-index: 2000;
+padding-top: 20px;
+background: #fff;
+height: calc(100vh);
+-webkit-transform: translateX(110%);
+-ms-transform: translateX(110%);
+transform: translateX(110%);
+-webkit-box-shadow: -10px 0 20px -10px rgba(0, 0, 0, 0.1);
+box-shadow: -10px 0 20px -10px rgba(0, 0, 0, 0.1);
+-webkit-transition: .3s all ease-in-out;
+-o-transition: .3s all ease-in-out;
+transition: .3s all ease-in-out; }
+.offcanvas-menu .site-mobile-menu {
+-webkit-transform: translateX(0%);
+-ms-transform: translateX(0%);
+transform: translateX(0%); }
+.site-mobile-menu .site-mobile-menu-header {
+width: 100%;
+float: left;
+padding-left: 20px;
+padding-right: 20px; }
+.site-mobile-menu .site-mobile-menu-header .site-mobile-menu-close {
+float: right;
+margin-top: 8px; }
+.site-mobile-menu .site-mobile-menu-header .site-mobile-menu-close span {
+font-size: 30px;
+display: inline-block;
+padding-left: 10px;
+padding-right: 0px;
+line-height: 1;
+cursor: pointer;
+-webkit-transition: .3s all ease;
+-o-transition: .3s all ease;
+transition: .3s all ease; }
+.site-mobile-menu .site-mobile-menu-header .site-mobile-menu-logo {
+float: left;
+margin-top: 10px;
+margin-left: 0px; }
+.site-mobile-menu .site-mobile-menu-header .site-mobile-menu-logo a {
+display: inline-block;
+text-transform: uppercase; }
+.site-mobile-menu .site-mobile-menu-header .site-mobile-menu-logo a img {
+max-width: 70px; }
+.site-mobile-menu .site-mobile-menu-header .site-mobile-menu-logo a:hover {
+text-decoration: none; }
+.site-mobile-menu .site-mobile-menu-body {
+overflow-y: scroll;
+-webkit-overflow-scrolling: touch;
+position: relative;
+padding: 0 20px 20px 20px;
+height: calc(100vh - 52px);
+padding-bottom: 150px; }
+.site-mobile-menu .site-nav-wrap {
+padding: 0;
+margin: 0;
+list-style: none;
+position: relative; }
+.site-mobile-menu .site-nav-wrap a {
+padding: 10px 20px;
+display: block;
+position: relative;
+color: #212529; }
+.site-mobile-menu .site-nav-wrap a:hover {
+color: #35ac39; }
+.site-mobile-menu .site-nav-wrap li {
+position: relative;
+display: block; }
+.site-mobile-menu .site-nav-wrap li .active {
+color: #35ac39; }
+.site-mobile-menu .site-nav-wrap .social {
+display: inline-block; }
+.site-mobile-menu .site-nav-wrap .arrow-collapse {
+position: absolute;
+right: 0px;
+top: 10px;
+z-index: 20;
+width: 36px;
+height: 36px;
+text-align: center;
+cursor: pointer;
+border-radius: 50%; }
+.site-mobile-menu .site-nav-wrap .arrow-collapse:hover {
+background: #f8f9fa; }
+.site-mobile-menu .site-nav-wrap .arrow-collapse:before {
+font-size: 12px;
+z-index: 20;
+font-family: "icomoon";
+content: "\f078";
+position: absolute;
+top: 50%;
+left: 50%;
+-webkit-transform: translate(-50%, -50%) rotate(-180deg);
+-ms-transform: translate(-50%, -50%) rotate(-180deg);
+transform: translate(-50%, -50%) rotate(-180deg);
+-webkit-transition: .3s all ease;
+-o-transition: .3s all ease;
+transition: .3s all ease; }
+.site-mobile-menu .site-nav-wrap .arrow-collapse.collapsed:before {
+-webkit-transform: translate(-50%, -50%);
+-ms-transform: translate(-50%, -50%);
+transform: translate(-50%, -50%); }
+.site-mobile-menu .site-nav-wrap > li {
+display: block;
+position: relative;
+float: left;
+width: 100%; }
+.site-mobile-menu .site-nav-wrap > li.social {
+float: none !important;
+width: auto !important; }
+.site-mobile-menu .site-nav-wrap > li > a {
+padding-left: 20px;
+font-size: 20px; }
+.site-mobile-menu .site-nav-wrap > li > ul {
+padding: 0;
+margin: 0;
+list-style: none; }
+.site-mobile-menu .site-nav-wrap > li > ul > li {
+display: block; }
+.site-mobile-menu .site-nav-wrap > li > ul > li > a {
+padding-left: 40px;
+font-size: 16px; }
+.site-mobile-menu .site-nav-wrap > li > ul > li > ul {
+padding: 0;
+margin: 0; }
+.site-mobile-menu .site-nav-wrap > li > ul > li > ul > li {
+display: block; }
+.site-mobile-menu .site-nav-wrap > li > ul > li > ul > li > a {
+font-size: 16px;
+padding-left: 60px; }
+.site-mobile-menu .site-nav-wrap[data-class="social"] {
+float: left;
+width: 100%;
+margin-top: 30px;
+padding-bottom: 5em; }
+.site-mobile-menu .site-nav-wrap[data-class="social"] > li {
+width: auto; }
+.site-mobile-menu .site-nav-wrap[data-class="social"] > li:first-child a {
+padding-left: 15px !important; }
+
+.sticky-wrapper {
+position: absolute;
+z-index: 100;
+width: 100%; }
+.sticky-wrapper .site-navbar {
+-webkit-transition: .3s all ease;
+-o-transition: .3s all ease;
+transition: .3s all ease; }
+.sticky-wrapper .site-navbar {
+border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.sticky-wrapper .site-navbar .site-menu-toggle {
+color: #fff; }
+.site-logo img{width:150px;}
+.site-logo a {
+display: inline-block;
+font-size: 16px;
+font-weight: 700;
+letter-spacing: 0.04em;
+color: red;
+text-transform: none;
+font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+line-height: 1.1;
+max-width: 100%;
+white-space: nowrap;
+}
+@media (max-width: 1199px) {
+.site-logo a {
+font-size: 14px;
+}}
+.sticky-wrapper .site-navbar .site-logo a {
+color: #fff; }
+.sticky-wrapper .site-navbar .site-menu > li > a {
+color: #fff !important; }
+.sticky-wrapper .site-navbar .site-menu > li > a:hover, .sticky-wrapper .site-navbar .site-menu > li > a.active {
+color: #fff !important; }
+.sticky-wrapper.is-sticky .site-navbar {
+background: #fff;
+border-bottom: 1px solid transparent;
+-webkit-box-shadow: 4px 0 20px -5px rgba(0, 0, 0, 0.3);
+box-shadow: 4px 0 20px -5px rgba(0, 0, 0, 0.3); }
+.sticky-wrapper.is-sticky .site-navbar .site-menu-toggle {
+color: #000; }
+.sticky-wrapper.is-sticky .site-navbar .site-logo a {
+color: #35ac39; }
+.sticky-wrapper.is-sticky .site-navbar .site-menu > li > a {
+color: #000 !important; }
+.sticky-wrapper.is-sticky .site-navbar .site-menu > li > a:hover, .sticky-wrapper.is-sticky .site-navbar .site-menu > li > a.active {
+color: #35ac39 !important; }
+
+/* FIX: nav is now always visible at every screen width (no more sidebar /
+   hamburger menu) so Ballina...Regjistrohu are always shown at the top. */
+.nav-always-visible {
+	display: block !important; }
+
+/* Put the logo and the menu on the SAME row (side by side) instead of two
+   separate full-width stacked bars: the logo shrinks to fit its text and
+   sits on the left, the menu takes the remaining space on the right and
+   wraps its own items onto more lines if it needs to - it never creates a
+   scrollbar/arrows and it never pushes the logo down to its own row. */
+.site-navbar .container .row.align-items-center {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center; }
+.site-navbar .container .row.align-items-center > .col-12.col-xl-4 {
+	flex: 0 0 auto;
+	width: auto;
+	max-width: 55%;
+	min-width: 0;
+	padding-right: 1.25rem; }
+.site-navbar .container .row.align-items-center > .col-12.col-xl-8.nav-always-visible {
+	flex: 1 1 auto;
+	width: auto;
+	max-width: 100%;
+	min-width: 0;
+	justify-content: flex-end !important;
+	padding-right: 0px; }
+
+/* FIX: Bootstrap's .container is capped at max-width:1140px for ANY viewport
+   >=1200px (it never grows further on wider screens even if the window is
+   much wider), which is not enough room for the logo (icon + text) plus 9
+   nav items (Ballina, Rreth Nesh, Objektet, Galeria, Pyetjet e Shpeshta,
+   Lajme & Aktivitete, Kontakt, and either Identifikohu/Regjistrohu OR
+   Dashboard/Dil depending on login state) at a readable text size.
+   Widening ONLY the navbar's own container (not the rest of the page) gives
+   real extra room instead of forcing tiny, hard-to-read text. */
+@media (min-width: 1200px) {
+.site-navbar > .container {
+	max-width: 99%;
+	width: 99%; }
+}
+
+@media (min-width: 1200px) {
+.site-logo a {
+	font-size: 14px; }
+.site-navbar .site-navigation .site-menu {
+	gap: 0.15rem; }
+.site-navbar .site-navigation .site-menu > li > a {
+	padding: 25px 7px;
+	font-size: 13px; }
+.site-navbar .site-navigation .site-menu .has-children > a {
+	padding-right: 15px; }
+}
+
+/* On very wide screens there is extra room, so let the logo and nav breathe
+   a bit more - purely cosmetic, never required for fitting on one line. */
+@media (min-width: 1500px) {
+.site-logo a {
+	font-size: 16px; }
+.site-navbar .site-navigation .site-menu {
+	gap: 0.25rem; }
+.site-navbar .site-navigation .site-menu > li > a {
+	padding: 25px 12px;
+	font-size: 15px; }
+.site-navbar .site-navigation .site-menu .has-children > a {
+	padding-right: 20px; }
+}
+
+/* Below 1200px there is no sidebar/hamburger fallback anymore: the logo and
+   the full menu (Ballina...Regjistrohu) must stay on ONE single row, side by
+   side, exactly like before - so instead of wrapping to a new line, the menu
+   text/padding just keeps shrinking a bit more at each breakpoint so it
+   always fits next to the logo, all in the same row, fully visible. */
+@media (max-width: 1199px) {
+.site-navbar .site-navigation .site-menu > li > a {
+	padding: 6px 6px;
+	font-size: 13px; }
+.site-navbar .site-navigation .site-menu .has-children > a {
+	padding-right: 14px; }
+.site-navbar .site-navigation .site-menu .dropdown {
+	position: absolute; }
+}
+@media (max-width: 991px) {
+.site-logo a { font-size: 15px; }
+.site-navbar .site-navigation .site-menu { gap: 0.1rem; }
+.site-navbar .site-navigation .site-menu > li > a {
+	padding: 4px 4px;
+	font-size: 11px; }
+.site-navbar .site-navigation .site-menu .has-children > a {
+	padding-right: 12px; }
+}
+@media (max-width: 767px) {
+.site-logo a { font-size: 12px; }
+.site-navbar .site-navigation .site-menu > li > a {
+	padding: 3px 3px;
+	font-size: 9px; }
+.site-navbar .site-navigation .site-menu .has-children > a {
+	padding-right: 10px; }
+}
+@media (max-width: 575px) {
+.site-logo a { font-size: 10px; }
+.site-navbar .site-navigation .site-menu > li > a {
+	padding: 2px 2px;
+	font-size: 7.5px; }
+.site-navbar .site-navigation .site-menu .has-children > a {
+	padding-right: 8px; }
+}

@@ -1,0 +1,484 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Drejtimet – Ciceroni Dixhital i Gjilanit</title>
+	<link rel="icon" type="image/svg+xml" href="{% static 'assets/img/brand/logo.svg' %}">
+	<link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+	<link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/fonts/themify-icons.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/menu.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+
+	<style>
+		.directions-hero {
+			background: linear-gradient(135deg, #1a2d4a 0%, #2d3142 100%);
+			color: #fff;
+			padding: 60px 0 40px;
+			text-align: center;
+		}
+		.directions-hero h1 {
+			font-size: 2.4rem;
+			font-weight: 800;
+			margin-bottom: 8px;
+		}
+		.directions-hero p {
+			color: rgba(255,255,255,0.72);
+			font-size: 1rem;
+			margin: 0;
+		}
+
+		.directions-section {
+			background: #f8f9fa;
+			padding: 50px 0 70px;
+		}
+
+		/* Selector */
+		.directions-selector {
+			background: #fff;
+			border-radius: 14px;
+			box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+			padding: 24px 28px;
+			margin-bottom: 32px;
+			display: flex;
+			align-items: flex-end;
+			gap: 14px;
+			flex-wrap: wrap;
+		}
+		.directions-selector .sel-group {
+			flex: 1;
+			min-width: 200px;
+		}
+		.directions-selector label {
+			display: block;
+			font-weight: 600;
+			font-size: 0.88rem;
+			color: #6c757d;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			margin-bottom: 8px;
+		}
+		.directions-selector select {
+			width: 100%;
+			padding: 12px 16px;
+			border: 1px solid #dee2e6;
+			border-radius: 10px;
+			font-size: 1rem;
+			font-family: inherit;
+			background: #fff;
+			color: #2d3142;
+			appearance: none;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236c757d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+			background-repeat: no-repeat;
+			background-position: right 14px center;
+		}
+		.directions-selector select:focus {
+			outline: none;
+			border-color: #ef233c;
+			box-shadow: 0 0 0 3px rgba(239,35,60,0.12);
+		}
+		.btn-show-map {
+			background: #ef233c;
+			color: #fff;
+			border: none;
+			border-radius: 10px;
+			padding: 12px 28px;
+			font-weight: 700;
+			font-size: 1rem;
+			cursor: pointer;
+			white-space: nowrap;
+			transition: background 0.2s;
+		}
+		.btn-show-map:hover { background: #c81d34; }
+
+		/* Map + Info layout */
+		.directions-map-frame {
+			border-radius: 16px;
+			overflow: hidden;
+			box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+			height: 440px;
+		}
+		.directions-map-frame iframe {
+			width: 100%;
+			height: 100%;
+			border: 0;
+			display: block;
+		}
+
+		/* Info card */
+		.directions-info-card {
+			background: #fff;
+			border-radius: 16px;
+			box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+			padding: 28px;
+			height: 100%;
+		}
+		.directions-info-card .info-kicker {
+			font-size: 0.75rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.1em;
+			color: #ef233c;
+			margin-bottom: 8px;
+		}
+		.directions-info-card h3 {
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: #2d3142;
+			margin-bottom: 20px;
+			line-height: 1.3;
+		}
+		.info-row {
+			display: flex;
+			align-items: flex-start;
+			gap: 12px;
+			padding: 12px 0;
+			border-bottom: 1px solid #f1f3f5;
+		}
+		.info-row:last-of-type { border-bottom: none; }
+		.info-row .info-icon {
+			width: 34px;
+			height: 34px;
+			border-radius: 8px;
+			background: #f8f9fa;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			color: #ef233c;
+			font-size: 14px;
+		}
+		.info-row .info-text span {
+			display: block;
+			font-size: 0.75rem;
+			color: #9aa0ab;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			margin-bottom: 2px;
+		}
+		.info-row .info-text strong {
+			font-size: 0.97rem;
+			color: #2d3142;
+		}
+		.btn-directions-primary {
+			display: block;
+			width: 100%;
+			background: #ef233c;
+			color: #fff;
+			border: none;
+			border-radius: 10px;
+			padding: 14px;
+			font-weight: 700;
+			font-size: 1rem;
+			text-align: center;
+			margin-top: 24px;
+			text-decoration: none;
+			transition: background 0.2s;
+		}
+		.btn-directions-primary:hover { background: #c81d34; color: #fff; text-decoration: none; }
+		.btn-directions-secondary {
+			display: block;
+			width: 100%;
+			border: 2px solid #dee2e6;
+			background: #fff;
+			color: #2d3142;
+			border-radius: 10px;
+			padding: 12px;
+			font-weight: 600;
+			font-size: 0.95rem;
+			text-align: center;
+			margin-top: 10px;
+			text-decoration: none;
+			transition: border-color 0.2s;
+		}
+		.btn-directions-secondary:hover { border-color: #2d3142; color: #2d3142; text-decoration: none; }
+
+		/* Quick access grid */
+		.directions-quick-title {
+			font-size: 1.25rem;
+			font-weight: 700;
+			color: #2d3142;
+			margin: 40px 0 18px;
+		}
+		.directions-quick-card {
+			background: #fff;
+			border-radius: 14px;
+			padding: 20px;
+			box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+			margin-bottom: 18px;
+			cursor: pointer;
+			border: 2px solid transparent;
+			transition: border-color 0.2s, box-shadow 0.2s;
+		}
+		.directions-quick-card:hover {
+			border-color: #ef233c;
+			box-shadow: 0 4px 20px rgba(239,35,60,0.1);
+		}
+		.directions-quick-card .qc-cat {
+			font-size: 0.72rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.1em;
+			color: #ef233c;
+			margin-bottom: 6px;
+		}
+		.directions-quick-card h5 {
+			font-size: 1rem;
+			font-weight: 700;
+			color: #2d3142;
+			margin: 0 0 6px;
+		}
+		.directions-quick-card p {
+			font-size: 0.85rem;
+			color: #6c757d;
+			margin: 0;
+		}
+	</style>
+</head>
+
+<body data-spy="scroll" data-offset="80">
+
+	<!-- START PRELOADER -->
+	<div class="preloader">
+		<div class="status"><div class="status-mes"></div></div>
+	</div>
+
+	<!-- NAVBAR -->
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close mt-3">
+				<span class="icon-close2 js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	<header class="site-navbar js-sticky-header site-navbar-target" role="banner">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-12 col-xl-4">
+					<h1 class="mb-0 site-logo"><a href="{% url 'home' %}" style="display:flex;align-items:center;gap:30px;padding-left:50px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.7em;width:auto;flex-shrink:0;" aria-hidden="true">Ciceroni Dixhital i Gjilanit</a></h1>
+				</div>
+				<div class="col-12 col-xl-8 nav-always-visible">
+					<nav class="site-navigation position-relative" role="navigation">
+						<ul class="site-menu main-menu js-clone-nav mr-auto nav-always-visible" style="margin-left: 200px;">
+							<li><a class="nav-link" href="{% url 'home' %}">Ballina</a></li>
+							<li><a class="nav-link" href="{% url 'about' %}">Rreth Nesh</a></li>
+							<li><a href="{% url 'property' %}" class="nav-link">Objektet</a></li>
+							<li><a href="{% url 'gallery' %}">Galeria</a></li>
+							<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							<li><a class="nav-link" href="{% url 'contact' %}">Kontakt</a></li>
+							{% if request.user.is_authenticated %}
+								{% if request.user.is_staff %}
+									<li><a class="nav-link" href="{% url 'dashboard_home' %}"><i class="fa fa-tachometer"></i> Dashboard</a></li>
+								{% endif %}
+								<li><a class="nav-link" href="{% url 'logout' %}">Dil</a></li>
+							{% else %}
+								<li><a class="nav-link" href="{% url 'login' %}">Identifikohu</a></li>
+								<li><a class="nav-link" href="{% url 'register' %}">Regjistrohu</a></li>
+							{% endif %}
+						</ul>
+					</nav>
+				</div>
+				<div class="col-6 d-none ml-md-0 py-3" style="position: relative; top: 3px;">
+					<a href="#" class="site-menu-toggle js-menu-toggle float-right"><span class="icon-menu h3"></span></a>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- HERO -->
+	<section class="directions-hero">
+		<div class="container">
+			<p style="font-size:.8rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.55);margin-bottom:10px;">Navigimi</p>
+			<h1><i class="fa fa-map-marker" style="color:#ef233c;margin-right:10px;"></i>Drejtimet</h1>
+			<p>Zgjidh një objekt dhe gjej rrugën drejt tij me Google Maps.</p>
+		</div>
+	</section>
+
+	<!-- MAIN -->
+	<section class="directions-section">
+		<div class="container">
+
+			<!-- Selector -->
+			<div class="directions-selector">
+				<div class="sel-group">
+					<label>Zgjidh vendndodhjen</label>
+					<select id="directions-landmark"></select>
+				</div>
+				<button id="load-directions" class="btn-show-map" type="button">
+					<i class="fa fa-map-o"></i> &nbsp;Shfaq në hartë
+				</button>
+				<a href="{% url 'home' %}" class="btn-show-map" style="background:#2d3142;text-decoration:none;">
+					<i class="fa fa-camera"></i> &nbsp;Nis skanimin
+				</a>
+			</div>
+
+			<!-- Map + Info -->
+			<div class="row">
+				<!-- Info card -->
+				<div class="col-lg-4 mb-4">
+					<div class="directions-info-card">
+						<p class="info-kicker">Objekti i zgjedhur</p>
+						<h3 id="directions-name">—</h3>
+
+						<div class="info-row">
+							<div class="info-icon"><i class="fa fa-tag"></i></div>
+							<div class="info-text">
+								<span>Kategoria</span>
+								<strong id="dir-category">—</strong>
+							</div>
+						</div>
+						<div class="info-row">
+							<div class="info-icon"><i class="fa fa-map-marker"></i></div>
+							<div class="info-text">
+								<span>Vendndodhja</span>
+								<strong id="dir-location">—</strong>
+							</div>
+						</div>
+						<div class="info-row">
+							<div class="info-icon"><i class="fa fa-clock-o"></i></div>
+							<div class="info-text">
+								<span>Orari</span>
+								<strong id="dir-hours">—</strong>
+							</div>
+						</div>
+
+						<a id="route-link" href="#" target="_blank" rel="noreferrer" class="btn-directions-primary">
+							<i class="fa fa-location-arrow"></i> &nbsp;Merr udhëzime
+						</a>
+						<a id="open-maps-link" href="#" target="_blank" rel="noreferrer" class="btn-directions-secondary">
+							<i class="fa fa-google"></i> &nbsp;Hap në Google Maps
+						</a>
+					</div>
+				</div>
+
+				<!-- Map -->
+				<div class="col-lg-8 mb-4">
+					<div class="directions-map-frame">
+						<iframe id="map-frame" title="Harta e Gjilanit" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+					</div>
+				</div>
+			</div>
+
+			<!-- Quick access -->
+			<h4 class="directions-quick-title"><i class="fa fa-star" style="color:#ef233c;margin-right:8px;"></i>Vendndodhjet e njohura</h4>
+			<div class="row" id="directions-library"></div>
+
+		</div>
+	</section>
+
+	<!-- Hidden elements for JS compatibility -->
+	<div style="display:none;">
+		<span id="dir-importance"></span>
+		<span id="dir-description"></span>
+		<span id="dir-purpose"></span>
+		<span id="dir-history"></span>
+		<p id="directions-description"></p>
+	</div>
+
+	<!-- START FOOTER -->
+	<footer class="footer-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center">
+					<div class="footer_social">
+						<ul>
+							<li><a data-toggle="tooltip" data-placement="top" title="Facebook" href="https://www.facebook.com/GjilanOfficial" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-facebook"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Instagram" href="https://www.instagram.com/gjilankosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-instagram"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Youtube" href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-youtube"></i></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="row footer-padding">
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Kontaktoni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><i class="fa fa-map-marker"></i> <span>Rr. Zija Prishtina, Gjilan, Kosovë</span></li>
+								<li><i class="fa fa-phone"></i> <span>+383 45 000 000</span></li>
+								<li><i class="fa fa-envelope"></i> <span>info@ciceronidixhital.com</span></li>
+								<li><i class="fa fa-clock-o"></i> <span>E Hënë - E Shtunë: 09:00 - 18:00</span></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Faqet</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'home' %}">Ballina</a></li>
+								<li><a href="{% url 'about' %}">Rreth Nesh</a></li>
+								<li><a href="{% url 'property' %}">Objektet</a></li>
+								<li><a href="{% url 'gallery' %}">Galeria</a></li>
+								<li><a href="{% url 'faq' %}">Pyetjet e Shpeshta</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Eksploro Gjilanin</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'gallery' %}">Monumentet</a></li>
+								<li><a href="{% url 'gallery' %}">Kultura</a></li>
+								<li><a href="{% url 'gallery' %}">Edukimi</a></li>
+								<li><a href="{% url 'gallery' %}">Sporti</a></li>
+								<li><a href="{% url 'blog' %}">Lajme &amp; Aktivitete</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4>Na Ndiqni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'contact' %}">Na Shkruani</a></li>
+								<li><a href="https://www.facebook.com/GjilanOfficial" target="_blank">Facebook</a></li>
+								<li><a href="https://www.instagram.com/gjilankosovo" target="_blank">Instagram</a></li>
+								<li><a href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank">YouTube</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+			<div class="row text-center">
+				<div class="col-lg-12 col-sm-12 col-xs-12 wow zoomIn">
+					<p class="footer_copyright" style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.4em;width:auto;" aria-hidden="true">Ciceroni Dixhital &copy; 2026 All Rights Reserved</p>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</footer>
+	<!-- END FOOTER -->
+
+	<script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+	<script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}"></script>
+	<script src="{% static 'assets/js/menu.js' %}"></script>
+	<script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+	<script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+	<script src="{% static 'assets/js/wow.min.js' %}"></script>
+	<script src="{% static 'assets/js/scripts.js' %}"></script>
+	<script src="{% static 'assets/js/tour-guide.js' %}"></script>
+</body>
+</html>

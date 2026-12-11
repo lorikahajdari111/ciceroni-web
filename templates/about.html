@@ -1,0 +1,335 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>Ciceroni Dixhital i Gjilanit</title>
+
+	<!-- Bootstrap -->
+	<link rel="icon" type="image/svg+xml" href="{% static 'assets/img/brand/logo.svg' %}">
+	<link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+
+	<!-- Google Font -->
+	<link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/fonts/themify-icons.css' %}">
+
+	<!-- Owl Carousel -->
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.carousel.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.theme.css' %}">
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/prettyPhoto.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/menu.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/lang-switcher.css' %}">
+
+	<!-- MAIN STYLE -->
+	<link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+	<link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+</head>
+
+<body data-spy="scroll" data-offset="80">
+
+	
+
+	<!-- START PRELOADER -->
+	<div class="preloader">
+		<div class="status">
+			<div class="status-mes"></div>
+		</div>
+	</div>
+	<!-- END PRELOADER -->
+
+	<!-- START NAVBAR -->
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close mt-3">
+				<span class="icon-close2 js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	<header class="site-navbar js-sticky-header site-navbar-target" role="banner">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-12 col-xl-4">
+					<h1 class="mb-0 site-logo"><a href="{% url 'home' %}" style="display:flex;align-items:center;gap:30px;padding-left:50px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.7em;width:auto;flex-shrink:0;" aria-hidden="true">Ciceroni Dixhital i Gjilanit</a></h1>
+				</div>
+				<div class="col-12 col-xl-8 nav-always-visible">
+					<nav class="site-navigation position-relative" role="navigation">
+						<ul class="site-menu main-menu js-clone-nav mr-auto nav-always-visible" style="margin-left: 200px;">
+							<li><a class="nav-link" href="{% url 'home' %}" style="font-size: 14px;" data-i18n="nav.home">Ballina</a></li>
+							<li><a class="nav-link" href="{% url 'about' %}" style="font-size: 14px;" data-i18n="nav.about">Rreth Nesh</a></li>
+							<li><a href="{% url 'property' %}" class="nav-link" style="font-size: 14px;" data-i18n="nav.property">Objektet</a></li>
+							<li><a href="{% url 'gallery' %}" style="font-size: 14px;" data-i18n="nav.gallery">Galeria</a></li>
+							<li><a href="{% url 'faq' %}" style="font-size: 14px;" data-i18n="nav.faq">Pyetjet e Shpeshta</a></li>
+							<li><a href="{% url 'blog' %}" style="font-size: 14px;" data-i18n="nav.blog" data-i18n-html="1">Lajme &amp; Aktivitete</a></li>
+							<li><a class="nav-link" href="{% url 'contact' %}" style="font-size: 14px;" data-i18n="nav.contact">Kontakt</a></li>
+                            {% if request.user.is_authenticated %}
+                                {% if request.user.is_staff %}
+                                    <li><a class="nav-link" href="{% url 'dashboard_home' %}" style="font-size: 14px;"><i class="fa fa-tachometer"></i> <span data-i18n="nav.dashboard">Dashboard</span></a></li>
+                                {% endif %}
+                                <li><a class="nav-link" href="{% url 'logout' %}" style="font-size: 14px;" data-i18n="nav.logout">Dil</a></li>
+                            {% else %}
+                                <li><a class="nav-link" href="{% url 'login' %}" style="font-size: 14px;" data-i18n="nav.login">Identifikohu</a></li>
+                                <li><a class="nav-link" href="{% url 'register' %}" style="font-size: 14px;" data-i18n="nav.register">Regjistrohu</a></li>
+                            {% endif %}
+                            <li class="lang-switch-item">
+                                <button type="button" class="lang-btn" data-lang="sq">SHQ</button>
+                                <button type="button" class="lang-btn" data-lang="en">EN</button>
+                            </li>
+                        </ul>
+					</nav>
+				</div>
+				<div class="col-6 d-none ml-md-0 py-3" style="position: relative; top: 3px;">
+					<a href="#" class="site-menu-toggle js-menu-toggle float-right"><span
+							class="icon-menu h3"></span></a>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- END NAVBAR-->
+
+	<!-- START SECTION TOP -->
+	<section class="section-top">
+		<div class="container">
+			<div class="col-lg-10 offset-lg-1 col-xs-12 text-center">
+				<div class="section-top-title wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s"
+					data-wow-offset="0">
+					<h1 data-i18n="about.page_title">Rreth Nesh</h1>
+				</div><!-- //.HERO-TEXT -->
+			</div><!--- END COL -->
+		</div><!--- END CONTAINER -->
+	</section>
+	<!-- END SECTION TOP -->
+
+	<!-- START ABOUT US -->
+	<section id="about" class="about-us section-padding">
+		<div class="container">
+			<div class="section-title text-center wow zoomIn">
+				<h2 data-i18n="about.section_title">Rreth Ciceroni Dixhital</h2>
+				<div></div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-12 col-xs-12">
+					<div class="about-us-content">
+						<h2 data-i18n="about.subtitle">Udhëzuesi Dixhital për Gjilanin</h2>
+						<p data-i18n="about.p1">Ciceroni Dixhital është një aplikacion inovativ që transformon mënyrën se si turistët dhe vizitorët eksplorojnë qytetin e Gjilanit. Duke përdorur teknologjinë e avancuar të njohjes së objekteve me foto, aplikacioni ynë vepron si një ciceroni personal - duke treguar për monumentet, vendet historike dhe objektet e rëndësishme të Gjilanit.</p>
+						<p data-i18n="about.p2">Kur vizitorët fotografojnë një objekt në Gjilan, Ciceroni Dixhital e njeh atë automatikisht dhe u ofron informacion të detajuar rreth historisë, rëndësisë dhe kuptimit të atij objekti. Kjo e bë eksplorimin e qytetit më tërheqës, edukativ dhe të përshtatshëm për të gjithë.</p>
+						<ul>
+							<li><i class="fa fa-check"></i><span data-i18n="about.li1">Njohje automatike e objekteve me foto</span></li>
+							<li><i class="fa fa-check"></i><span data-i18n="about.li2">Informacion të detajuar për monumentet e Gjilanit</span></li>
+							<li><i class="fa fa-check"></i><span data-i18n="about.li3">Udhëzim personal për turistë dhe vizitorë</span></li>
+							<li><i class="fa fa-check"></i><span data-i18n="about.li4">Promovim i trashëgimisë kulturore të qytetit</span></li>
+						</ul>
+					</div>
+				</div><!-- END COL -->
+				<div class="col-lg-6 col-sm-12 col-xs-12">
+					<div class="about_img" style="margin-top: 60px; margin-left: 30px;">
+						<img src="/media/Gjilan/Gjilan.jpg" class="img-fluid" alt="Gjilani" style="border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.15);width:100%;" />
+					</div>
+				</div><!-- END COL -->
+			</div><!-- END ROW -->
+		</div><!-- END CONTAINER -->
+	</section>
+	<!-- END ABOUT US  -->
+
+	<!-- START HOW IT WORKS -->
+	<section data-stellar-background-ratio="0.3" class="about_video" id="gjilanVideoSection"
+		style="background-image: url('/media/Gjilan/Gjilan.jpg'); background-size:cover; background-position: center center; position:relative;">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 col-sm-12 col-xs-12 text-center">
+					<div class="our_video" id="gjilanVideoOverlay">
+						<h1 data-i18n="about.video_title">Video Tur i Gjilanit</h1>
+						<p class="text-white" data-i18n="about.video_desc">Zbuloni bukuritë dhe monumentet e Gjilanit nëpërmjet kësaj video ekskluzive</p>
+						<a href="#" id="gjilanPlayBtn"><i class="fa fa-play"></i></a>
+					</div>
+					<video id="gjilanVideoPlayer" controls playsinline style="display:none;max-width:500px;width:100%;height:auto;position:relative;z-index:5;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,0.5);border:3px solid rgba(255,255,255,0.3);">
+						<source src="/media/Gjilan/v2.MP4" type="video/mp4">
+						<span data-i18n="about.video_unsupported">Shfletuesi juaj nuk e mbështet videon.</span> <a href="/media/Gjilan/v2.MP4" data-i18n="about.video_download">Shkarko videon këtu</a>.
+					</video>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</section>
+	<!-- END HOW IT WORKS -->
+	<script>
+	(function() {
+		var playBtn = document.getElementById('gjilanPlayBtn');
+		var overlay = document.getElementById('gjilanVideoOverlay');
+		var video = document.getElementById('gjilanVideoPlayer');
+		if (playBtn && overlay && video) {
+			playBtn.addEventListener('click', function(e) {
+				e.preventDefault();
+				overlay.style.display = 'none';
+				video.style.display = 'inline-block';
+				video.play();
+			});
+		}
+	})();
+	</script>
+
+	<!-- START TEAM US -->
+	<section id="team" class="our_team section-padding">
+		<div class="container">
+			<div class="section-title text-center wow zoomIn">
+				<h2 data-i18n="section.monuments_title">Monumentet e Gjilanit</h2>
+				<div></div>
+			</div>
+			<div class="row text-center">
+			{% for monument in monument_landmarks %}
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_team" style="height:100%;display:flex;flex-direction:column;align-items:center;">
+					{% if monument.photo %}
+						<img src="{{ monument.photo.url }}" class="img-fluid" alt="{{ monument.name }}" style="height:250px;object-fit:cover;border-radius:8px;width:100%;" />
+					{% else %}
+						<img src="{% static 'assets/img/team/team-1.jpg' %}" class="img-fluid" alt="{{ monument.name }}" style="height:250px;object-fit:cover;border-radius:8px;width:100%;" />
+					{% endif %}
+						<h3 style="margin-top:15px;font-size:16px;text-align:center;">{{ monument.name }}</h3>
+						<p style="text-align:center;">{{ monument.category }}</p>
+						<ul class="list-inline">
+							<li><a href="{% url 'landmark_detail' monument.slug %}" class="btn btn-sm btn-outline-primary" style="font-size:12px;" data-i18n="general.view">Shiko</a></li>
+						</ul>
+					</div><!--- END SINGLE TEAM -->
+				</div><!--- END COL -->
+			{% empty %}
+				<div class="col-12 text-center" style="padding:30px 0;">
+					<p style="color:#888;" data-i18n="section.no_monuments">Shto monumente nga Paneli i Administratorit.</p>
+				</div>
+			{% endfor %}
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</section>
+	<!-- END TEAM US -->
+
+	<!-- START FOOTER -->
+	<footer class="footer-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center">
+					<div class="footer_social">
+						<ul>
+							<li><a data-toggle="tooltip" data-placement="top" title="Facebook" href="https://www.facebook.com/GjilanOfficial" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-facebook"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Instagram" href="https://www.instagram.com/gjilankosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-instagram"></i></a>
+							</li>
+							<li><a data-toggle="tooltip" data-placement="top" title="Youtube" href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank" rel="noopener noreferrer" class="social-link" style="display:inline-block;width:40px;height:40px;line-height:40px;background:rgba(255,255,255,0.1);border-radius:50%;color:#fff;text-align:center;text-decoration:none;position:relative;z-index:10;"><i
+										class="fa fa-youtube"></i></a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="row footer-padding">
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4 data-i18n="footer.contact_title">Na Kontaktoni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><i class="fa fa-map-marker"></i> <span data-i18n="footer.address">Rr. Zija Prishtina, Gjilan, Kosovë</span></li>
+								<li><i class="fa fa-phone"></i> <span>+383 45 000 000</span></li>
+								<li><i class="fa fa-envelope"></i> <span>info@ciceronidixhital.com</span></li>
+								<li><i class="fa fa-clock-o"></i> <span data-i18n="footer.hours">E Hënë - E Shtunë: 09:00 - 18:00</span></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4 data-i18n="footer.pages_title">Faqet</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'home' %}" data-i18n="nav.home">Ballina</a></li>
+								<li><a href="{% url 'about' %}" data-i18n="nav.about">Rreth Nesh</a></li>
+								<li><a href="{% url 'property' %}" data-i18n="nav.property">Objektet</a></li>
+								<li><a href="{% url 'gallery' %}" data-i18n="nav.gallery">Galeria</a></li>
+								<li><a href="{% url 'faq' %}" data-i18n="nav.faq">Pyetjet e Shpeshta</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4 data-i18n="footer.explore_title">Eksploro Gjilanin</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'gallery' %}" data-i18n="footer.explore_monuments">Monumentet</a></li>
+								<li><a href="{% url 'gallery' %}" data-i18n="footer.explore_culture">Kultura</a></li>
+								<li><a href="{% url 'gallery' %}" data-i18n="footer.explore_education">Edukimi</a></li>
+								<li><a href="{% url 'gallery' %}" data-i18n="footer.explore_sport">Sporti</a></li>
+								<li><a href="{% url 'blog' %}" data-i18n="nav.blog" data-i18n-html="1">Lajme &amp; Aktivitete</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+				<div class="col-lg-3 col-sm-3 col-xs-12">
+					<div class="single_footer">
+						<h4 data-i18n="footer.follow_title">Na Ndiqni</h4>
+						<div class="footer_contact">
+							<ul>
+								<li><a href="{% url 'contact' %}" data-i18n="footer.write_us">Na Shkruani</a></li>
+								<li><a href="https://www.facebook.com/GjilanOfficial" target="_blank">Facebook</a></li>
+								<li><a href="https://www.instagram.com/gjilankosovo" target="_blank">Instagram</a></li>
+								<li><a href="https://www.youtube.com/results?search_query=Gjilan+Kosovo" target="_blank">YouTube</a></li>
+							</ul>
+						</div>
+					</div>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+			<div class="row text-center">
+				<div class="col-lg-12 col-sm-12 col-xs-12 wow zoomIn">
+					<p class="footer_copyright" style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="{% static 'assets/img/brand/logo.svg' %}" alt="" style="height:1.4em;width:auto;" aria-hidden="true">Ciceroni Dixhital &copy; 2026 All Rights Reserved</p>
+				</div><!--- END COL -->
+			</div><!--- END ROW -->
+		</div><!--- END CONTAINER -->
+	</footer>
+	<!-- END FOOTER -->
+
+
+	<!-- Latest jQuery -->
+	<script src="{% static 'assets/js/jquery-1.12.4.min.js' %}"></script>
+	<!-- Latest compiled and minified Bootstrap -->
+	<script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+	<!-- modernizer JS -->
+	<script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}"></script>
+	<!-- stellar js -->
+	<script src="{% static 'assets/js/jquery.stellar.min.js' %}"></script>
+	<!-- owl-carousel min js  -->
+	<script src="{% static 'assets/owlcarousel/js/owl.carousel.min.js' %}"></script>
+	<!-- MAGNIFICANT JS -->
+	<script src="{% static 'assets/js/jquery.magnific-popup.min.js' %}"></script>
+	<!-- Slick JS -->
+	<script src="{% static 'assets/js/slick.min.js' %}"></script>
+	<!-- jquery mixitup min js -->
+	<script src="{% static 'assets/js/jquery.mixitup.js' %}"></script>
+	<!-- Menu js -->
+	<script src="{% static 'assets/js/menu.js' %}"></script>
+	<script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+	<!-- jquery.prettyPhoto js -->
+	<script src="{% static 'assets/js/jquery.prettyPhoto.js' %}"></script>
+	<!-- scrolltopcontrol js -->
+	<script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+	<!-- WOW - Reveal Animations When You Scroll -->
+	<script src="{% static 'assets/js/wow.min.js' %}	"></script>
+	<!-- scripts js -->
+	<script src="{% static 'assets/js/scripts.js' %}"></script>
+	<script src="{% static 'assets/js/i18n.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,390 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Objektet - Ciceroni Admin{% endblock %}
+{% block menu_landmarks_active %}active{% endblock %}
+{% block page_heading %}Objektet{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <div>
+      <h5 class="mb-0">Objektet</h5>
+      <small class="text-muted">These places power the AI photo-recognition feature on the home page.</small>
+    </div>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#landmarkModal" onclick="openCreateModal()">
+      <i class="bx bx-plus me-1"></i> Shto objekt
+    </button>
+  </div>
+
+  <div id="landmarks-alert" class="alert alert-danger m-3" style="display:none;"></div>
+
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Location</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="landmarks-table-body">
+        <tr><td colspan="4" class="text-muted">Loading&hellip;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit modal -->
+<div class="modal fade" id="landmarkModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="landmark-form">
+        <div class="modal-header">
+          <h5 class="modal-title" id="landmark-modal-title">Shto objekt</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="landmark-form-error" class="alert alert-danger" style="display:none;"></div>
+          <input type="hidden" id="landmark-pk" value="" />
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Name *</label>
+              <input type="text" class="form-control" id="landmark-name" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Category *</label>
+              <input type="text" class="form-control" id="landmark-category" placeholder="Culture, Heritage, Transport..." required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Location *</label>
+              <input type="text" class="form-control" id="landmark-location" placeholder="Gjilan city center, Gjilan, Kosovo" required />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Hours</label>
+              <input type="text" class="form-control" id="landmark-hours" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Year</label>
+              <input type="text" class="form-control" id="landmark-year" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Importance</label>
+              <input type="text" class="form-control" id="landmark-importance" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Short description</label>
+              <input type="text" class="form-control" id="landmark-descriptionShort" placeholder="One line shown on suggestion cards" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description *</label>
+              <textarea class="form-control" id="landmark-description" rows="3" required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Purpose</label>
+              <textarea class="form-control" id="landmark-purpose" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">History</label>
+              <textarea class="form-control" id="landmark-history" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Keywords (comma-separated, used by the AI recognition model)</label>
+              <input type="text" class="form-control" id="landmark-keywords" placeholder="theater, stage, hall, concert hall" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Google Maps search text</label>
+              <input type="text" class="form-control" id="landmark-search" placeholder="Gjilan City Theater, Gjilan, Kosovo" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Photo (cover / main photo)</label>
+              <input type="file" class="form-control" id="landmark-photo" accept="image/*" />
+              <img id="landmark-photo-preview" src="" alt="" class="mt-2 rounded d-none" style="height:90px;width:90px;object-fit:cover;" />
+            </div>
+            <div class="col-12">
+              <hr>
+              <label class="form-label">Gallery photos (multiple angles/distances &mdash; used to train the AI recognizer)</label>
+              <input type="file" class="form-control" id="landmark-gallery-photos" accept="image/*" multiple />
+              <small class="text-muted d-block mt-1">You can select several photos at once. They upload right after you click Save.</small>
+              <div id="landmark-gallery-preview" class="d-flex flex-wrap gap-2 mt-2"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="landmark-save-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const API_URL = '/api/landmarks/';
+  const GALLERY_API_URL = '/api/place-images/';
+  const csrfToken = '{{ csrf_token }}';
+  let landmarkModal;
+  let currentLandmarks = [];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    landmarkModal = new bootstrap.Modal(document.getElementById('landmarkModal'));
+    loadLandmarks();
+
+    document.getElementById('landmark-form').addEventListener('submit', saveLandmark);
+    document.getElementById('landmark-photo').addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById('landmark-photo-preview');
+      if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove('d-none');
+      }
+    });
+    document.getElementById('landmark-gallery-photos').addEventListener('change', function (event) {
+      renderNewGalleryPreview(Array.from(event.target.files || []));
+    });
+  });
+
+  function galleryThumbHtml(src, onRemove) {
+    return `
+      <div class="position-relative" style="width:70px;">
+        <img src="${src}" class="rounded" style="width:70px;height:70px;object-fit:cover;">
+        ${onRemove ? `<button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 p-0" style="width:20px;height:20px;line-height:1;" onclick="${onRemove}">&times;</button>` : ''}
+      </div>`;
+  }
+
+  function renderNewGalleryPreview(files) {
+    const container = document.getElementById('landmark-gallery-preview');
+    const existing = container.querySelectorAll('[data-existing]');
+    container.innerHTML = '';
+    existing.forEach((node) => container.appendChild(node));
+    files.forEach((file) => {
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = galleryThumbHtml(URL.createObjectURL(file));
+      container.appendChild(wrapper.firstElementChild);
+    });
+  }
+
+  function loadGalleryForLandmark(pk) {
+    const container = document.getElementById('landmark-gallery-preview');
+    container.innerHTML = '<small class="text-muted">Loading gallery&hellip;</small>';
+    fetch(`${GALLERY_API_URL}?landmark=${pk}`, { credentials: 'same-origin' })
+      .then((response) => response.json())
+      .then((images) => {
+        container.innerHTML = '';
+        images.forEach((img) => {
+          const wrapper = document.createElement('div');
+          wrapper.setAttribute('data-existing', img.id);
+          wrapper.innerHTML = galleryThumbHtml(img.image, `deleteGalleryImage(${img.id})`);
+          container.appendChild(wrapper);
+        });
+      })
+      .catch(() => {
+        container.innerHTML = '<small class="text-danger">Could not load gallery photos.</small>';
+      });
+  }
+
+  function deleteGalleryImage(id) {
+    if (!window.confirm('Remove this gallery photo?')) return;
+    fetch(`${GALLERY_API_URL}${id}/`, {
+      method: 'DELETE',
+      headers: { 'X-CSRFToken': csrfToken },
+      credentials: 'same-origin',
+    }).then(() => {
+      const pk = document.getElementById('landmark-pk').value;
+      if (pk) loadGalleryForLandmark(pk);
+    });
+  }
+
+  function uploadGalleryFiles(landmarkPk, files) {
+    if (!files.length) return Promise.resolve();
+    return Promise.all(
+      files.map((file) => {
+        const formData = new FormData();
+        formData.append('landmark', landmarkPk);
+        formData.append('image', file);
+        return fetch(GALLERY_API_URL, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': csrfToken },
+          body: formData,
+          credentials: 'same-origin',
+        });
+      })
+    );
+  }
+
+  function showAlert(message) {
+    const box = document.getElementById('landmarks-alert');
+    box.textContent = message;
+    box.style.display = 'block';
+  }
+
+  function loadLandmarks() {
+    fetch(API_URL)
+      .then((response) => {
+        if (!response.ok) throw new Error('Request failed with status ' + response.status);
+        return response.json();
+      })
+      .then((data) => {
+        currentLandmarks = data;
+        renderTable(data);
+      })
+      .catch((error) => {
+        showAlert('Nuk u arrit të ngarkohen objektet: ' + error.message);
+      });
+  }
+
+  function renderTable(landmarks) {
+    const body = document.getElementById('landmarks-table-body');
+    if (!landmarks.length) {
+      body.innerHTML = '<tr><td colspan="4" class="text-muted">Nuk ka ende objekte. Kliko "Shto objekt" për ta krijuar të parin.</td></tr>';
+      return;
+    }
+    body.innerHTML = landmarks
+      .map(
+        (landmark) => `
+        <tr>
+          <td>
+            <div class="d-flex align-items-center">
+              ${
+                landmark.photo
+                  ? `<img src="${landmark.photo}" class="rounded-circle me-2" style="width:32px;height:32px;object-fit:cover;">`
+                  : `<span class="avatar avatar-sm me-2"><span class="avatar-initial rounded-circle bg-label-secondary"><i class="bx bx-map-alt"></i></span></span>`
+              }
+              <span class="fw-semibold">${escapeHtml(landmark.name)}</span>
+            </div>
+          </td>
+          <td>${escapeHtml(landmark.category || '')}</td>
+          <td>${escapeHtml(landmark.location || '')}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="openEditModal(${landmark.pk})">Edit</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteLandmark(${landmark.pk})">Delete</button>
+          </td>
+        </tr>`
+      )
+      .join('');
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function openCreateModal() {
+    document.getElementById('landmark-modal-title').textContent = 'Shto objekt';
+    document.getElementById('landmark-form').reset();
+    document.getElementById('landmark-pk').value = '';
+    document.getElementById('landmark-photo-preview').classList.add('d-none');
+    document.getElementById('landmark-gallery-preview').innerHTML = '';
+    document.getElementById('landmark-gallery-photos').value = '';
+    document.getElementById('landmark-form-error').style.display = 'none';
+  }
+
+  function openEditModal(pk) {
+    const landmark = currentLandmarks.find((item) => item.pk === pk);
+    if (!landmark) return;
+    document.getElementById('landmark-modal-title').textContent = 'Ndrysho objektin';
+    document.getElementById('landmark-form-error').style.display = 'none';
+    document.getElementById('landmark-pk').value = landmark.pk;
+    document.getElementById('landmark-name').value = landmark.name || '';
+    document.getElementById('landmark-category').value = landmark.category || '';
+    document.getElementById('landmark-location').value = landmark.location || '';
+    document.getElementById('landmark-hours').value = landmark.hours || '';
+    document.getElementById('landmark-year').value = landmark.year || '';
+    document.getElementById('landmark-importance').value = landmark.importance || '';
+    document.getElementById('landmark-descriptionShort').value = landmark.descriptionShort || '';
+    document.getElementById('landmark-description').value = landmark.description || '';
+    document.getElementById('landmark-purpose').value = landmark.purpose || '';
+    document.getElementById('landmark-history').value = landmark.history || '';
+    document.getElementById('landmark-keywords').value = landmark.keywords || '';
+    document.getElementById('landmark-search').value = landmark.search || '';
+    const preview = document.getElementById('landmark-photo-preview');
+    if (landmark.photo) {
+      preview.src = landmark.photo;
+      preview.classList.remove('d-none');
+    } else {
+      preview.classList.add('d-none');
+    }
+    document.getElementById('landmark-gallery-photos').value = '';
+    loadGalleryForLandmark(landmark.pk);
+    landmarkModal.show();
+  }
+
+  function saveLandmark(event) {
+    event.preventDefault();
+    const pk = document.getElementById('landmark-pk').value;
+    const formData = new FormData();
+    formData.append('name', document.getElementById('landmark-name').value);
+    formData.append('category', document.getElementById('landmark-category').value);
+    formData.append('location', document.getElementById('landmark-location').value);
+    formData.append('hours', document.getElementById('landmark-hours').value);
+    formData.append('year', document.getElementById('landmark-year').value);
+    formData.append('importance', document.getElementById('landmark-importance').value);
+    formData.append('descriptionShort', document.getElementById('landmark-descriptionShort').value);
+    formData.append('description', document.getElementById('landmark-description').value);
+    formData.append('purpose', document.getElementById('landmark-purpose').value);
+    formData.append('history', document.getElementById('landmark-history').value);
+    formData.append('keywords', document.getElementById('landmark-keywords').value);
+    formData.append('search', document.getElementById('landmark-search').value);
+    const photoFile = document.getElementById('landmark-photo').files[0];
+    if (photoFile) {
+      formData.append('photo', photoFile);
+    }
+
+    const url = pk ? `${API_URL}${pk}/` : API_URL;
+    const method = pk ? 'PATCH' : 'POST';
+    const saveBtn = document.getElementById('landmark-save-btn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+
+    fetch(url, {
+      method: method,
+      headers: { 'X-CSRFToken': csrfToken },
+      body: formData,
+      credentials: 'same-origin',
+    })
+      .then((response) => {
+        if (!response.ok) {
+          return response.json().then((data) => {
+            throw new Error(JSON.stringify(data));
+          });
+        }
+        return response.json();
+      })
+      .then((savedLandmark) => {
+        const galleryFiles = Array.from(document.getElementById('landmark-gallery-photos').files || []);
+        return uploadGalleryFiles(savedLandmark.pk, galleryFiles);
+      })
+      .then(() => {
+        landmarkModal.hide();
+        loadLandmarks();
+      })
+      .catch((error) => {
+        const box = document.getElementById('landmark-form-error');
+        box.textContent = 'Could not save: ' + error.message;
+        box.style.display = 'block';
+      })
+      .finally(() => {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save';
+      });
+  }
+
+  function deleteLandmark(pk) {
+    if (!window.confirm('Fshi këtë objekt? Ky veprim nuk mund të kthehet mbrapa.')) return;
+    fetch(`${API_URL}${pk}/`, {
+      method: 'DELETE',
+      headers: { 'X-CSRFToken': csrfToken },
+      credentials: 'same-origin',
+    })
+      .then((response) => {
+        if (!response.ok && response.status !== 204) throw new Error('Request failed with status ' + response.status);
+        loadLandmarks();
+      })
+      .catch((error) => {
+        showAlert('Could not delete: ' + error.message);
+      });
+  }
+</script>
+{% endblock %}
