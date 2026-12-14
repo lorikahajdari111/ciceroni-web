@@ -25,6 +25,15 @@ Built by **Lorika Hajdari** as a university diploma project.
 - Pillow
 - HTML, CSS, JavaScript
 
+## Architecture
+
+- `ciceroni/` — Django project settings, URLs, WSGI/ASGI entrypoints
+- `guide/` — main app: models, views, staff dashboard, REST API, migrations, fixtures
+- `templates/` — public site and staff dashboard templates
+- `static/` — theme assets (CSS, JS, fonts)
+- `media/` — curated demo photos/video used by the site
+- `docs/screenshots/` — images used in this README
+
 ## Screenshots
 
 The screenshots below show the public website, landmark pages, blog/news, FAQ, contact, gallery, and admin dashboard.
@@ -109,10 +118,30 @@ Curated landmark/blog photos used by the demo content, plus the Gjilan photo and
 
 ## API
 
-The REST API lives under `/api/`.
+Base path: `/api/`
 
-- Public visitors can read published content.
-- Staff accounts can create/update content.
+| Endpoint | Access |
+| --- | --- |
+| `/api/landmarks/` | Public read, staff write |
+| `/api/place-images/` | Public read, staff write |
+| `/api/blog-posts/` | Public read, staff write |
+| `/api/comments/` | Public read, staff write |
+| `/api/contact-messages/` | Staff-managed |
+| `/api/auth/login/` | Staff login, returns token |
+| `/api/auth/logout/` | Authenticated logout |
+
+Main models: `Landmark`, `PlaceImage`, `Keyword`, `ScanHistory`, `BlogPost`, `Comment`, `ContactMessage`, `FAQ`.
+
+## Deployment
+
+A Render blueprint is included in `render.yaml`.
+
+1. Push this repository to GitHub.
+2. In Render, create a new **Web Service** from the repo.
+3. Set environment variables: `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, and `CORS_ALLOWED_ORIGINS` if needed.
+4. Deploy — Render runs `pip install -r requirements.txt` and starts `gunicorn ciceroni.wsgi`.
+
+Note: SQLite is fine for a demo, but for production consider PostgreSQL and persistent storage.
 
 ## Security
 
