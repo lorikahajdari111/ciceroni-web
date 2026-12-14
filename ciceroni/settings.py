@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,23 +21,27 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-^^pul7a=5!3f*au6!fs*g+a0+*_0sfn3yme*20)n(ca#(baq5y'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-dev-only-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ["127.0.0.1",
-    "localhost",
-    ".trycloudflare.com",]
-
-CSRF_TRUSTED_ORIGINS = [
-    'http://127.0.0.1:8000',
-    'http://127.0.0.1:62953',
-    'http://localhost:8000',
-    'http://localhost:62953',
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        'ALLOWED_HOSTS',
+        '127.0.0.1,localhost,.trycloudflare.com',
+    ).split(',')
+    if host.strip()
 ]
+
 CSRF_TRUSTED_ORIGINS = [
-    "https://*.trycloudflare.com",
+    origin.strip()
+    for origin in os.environ.get(
+        'CSRF_TRUSTED_ORIGINS',
+        'http://127.0.0.1:8000,http://localhost:8000,http://127.0.0.1:8001,http://localhost:8001,https://*.trycloudflare.com',
+    ).split(',')
+    if origin.strip()
 ]
 
 # Application definition
@@ -84,8 +89,12 @@ REST_FRAMEWORK = {
 # The Vue dev server usually runs on http://localhost:8080. Add other origins here
 # (e.g. your production dashboard domain) when you deploy.
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:8080',
-    'http://127.0.0.1:8080',
+    origin.strip()
+    for origin in os.environ.get(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:8080,http://127.0.0.1:8080',
+    ).split(',')
+    if origin.strip()
 ]
 CORS_ALLOW_CREDENTIALS = True
 

@@ -9,7 +9,14 @@ env/
 db.sqlite3
 db.sqlite3-journal
 staticfiles/
-media/
+# Media uploads are private by default; only curated demo assets are published.
+media/*
+!media/landmarks/
+!media/blog/
+!media/Gjilan/
+media/Gjilan/*
+!media/Gjilan/Gjilan.jpg
+!media/Gjilan/v2.MP4
  
 # Secrets
 .env

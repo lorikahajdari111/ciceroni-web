@@ -1,15 +1,17 @@
 # Ciceroni Web
 
-A Django web application for discovering cultural landmarks, with a public website, admin dashboard, blog, FAQ system, contact messages, and REST API.
+A Django web application for discovering cultural landmarks, with a public website, admin dashboard, blog/news section, FAQ system, contact messages, and a REST API.
+
+Built by **Lorika Hajdari** as a university diploma project.
 
 ## Features
 
-- Landmark browsing and search
-- Landmark detail pages
-- Blog posts and comments
-- FAQ system
+- Landmark browsing, detail pages, and search
+- Blog/news posts with comments
+- FAQ system with published answers
 - Contact messages
-- Django admin dashboard
+- Custom admin dashboard for staff
+- Django admin for content management
 - REST API with token/session authentication
 - Multi-language support setup
 
@@ -19,9 +21,107 @@ A Django web application for discovering cultural landmarks, with a public websi
 - Django 4.2
 - SQLite
 - Django REST Framework
+- django-cors-headers
+- Pillow
 - HTML, CSS, JavaScript
 
-## Setup
+## Screenshots
+
+The screenshots below show the public website, landmark pages, blog/news, FAQ, contact, gallery, and admin dashboard.
+
+![Screenshot 01](docs/screenshots/screenshot-01.png)
+![Screenshot 02](docs/screenshots/screenshot-02.png)
+![Screenshot 03](docs/screenshots/screenshot-03.png)
+![Screenshot 04](docs/screenshots/screenshot-04.png)
+![Screenshot 05](docs/screenshots/screenshot-05.png)
+![Screenshot 06](docs/screenshots/screenshot-06.png)
+![Screenshot 07](docs/screenshots/screenshot-07.png)
+![Screenshot 08](docs/screenshots/screenshot-08.png)
+![Screenshot 09](docs/screenshots/screenshot-09.png)
+![Screenshot 10](docs/screenshots/screenshot-10.png)
+
+## Project Structure
+
+```text
+ciceroni/        Django project settings and URLs
+guide/           Main app: models, views, dashboard, API, migrations
+guide/fixtures/  Sample public content (landmarks, gallery images, blog posts, FAQs)
+templates/       HTML templates for public site and dashboard
+static/          CSS, JS, fonts, and theme assets
+media/           Curated landmark/blog photos used by the demo content
+docs/screenshots Screenshots used in this README
+```
+
+## Getting Started
+
+Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run migrations and load the included sample content:
+
+```bash
+python manage.py migrate
+python manage.py loaddata public_content
+```
+
+Create an admin account:
+
+```bash
+python manage.py createsuperuser
+```
+
+Start the development server:
+
+```bash
+python manage.py runserver
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/
+```
+
+Admin areas:
+
+```text
+http://127.0.0.1:8000/admin/
+http://127.0.0.1:8000/dashboard/login/
+```
+
+Curated landmark/blog photos used by the demo content, plus the Gjilan photo and video used on the About page, are included under `media/`. Other uploads such as scans or user submissions are not committed.
+
+## API
+
+The REST API lives under `/api/`.
+
+- Public visitors can read published content.
+- Staff accounts can create/update content.
+
+## Security
+
+- No real user data, uploaded media, or secrets are committed.
+- The included fixture contains public landmark/blog/FAQ content only — no user accounts, contact messages, or personal contact details.
+- `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, and `CORS_ALLOWED_ORIGINS` are configurable through environment variables.
+- See `.env.example` for the available settings.
+
+## Author & License
+
+Built by Lorika Hajdari as a diploma project.
+
+© 2026 Lorika Hajdari. All rights reserved. See `LICENSE`.

@@ -1,0 +1,954 @@
+[
+  {
+    "model": "guide.landmark",
+    "pk": 2,
+    "fields": {
+      "name": "Biblioteka e Qytetit \"Fan S. Noli\"",
+      "slug": "biblioteka-kombetare-gjilanit",
+      "category": "Edukim",
+      "description": "Biblioteka e Qytetit \"Fan S. Noli\" është biblioteka publike kryesore e Komunës së Gjilanit. Ajo ofron një fond të pasur librash, revista dhe materiale të tjera bibliotekare në gjuhë të ndryshme, si dhe ambiente moderne për lexim, studim dhe organizimin e aktiviteteve kulturore, letrare dhe edukative. Objekti i ri, i përuruar në vitin 2017, ka rreth 4,000 m², disa salla leximi dhe kushte bashkëkohore për përdoruesit.",
+      "description_short": "Biblioteka publike kryesore e Gjilanit me hapësira moderne për lexim, studim dhe aktivitete kulturore.",
+      "purpose": "Huazimi i librave.\r\nOfrimi i hapësirave për lexim dhe studim.\r\nOrganizimi i promovimeve të librave.\r\nMbështetja e arsimit dhe kërkimit shkencor.\r\nOrganizimi i aktiviteteve kulturore dhe letrare.",
+      "history": "Biblioteka u themelua në vitin 1938 dhe është një nga institucionet më të vjetra kulturore të Gjilanit. Në vitin 2017 u zhvendos në një objekt të ri modern, të financuar nga Bashkimi Evropian dhe Komuna e Gjilanit, duke përmirësuar ndjeshëm kushtet për lexuesit dhe aktivitetet kulturore.",
+      "year": "1938 – themelimi i bibliotekës. 2017 – përurimi i objektit të ri modern.",
+      "importance": "Një nga institucionet më të rëndësishme kulturore dhe arsimore në Gjilan, që u shërben mijëra lexuesve, nxënësve, studentëve dhe studiuesve nga rajoni i Anamoravës.",
+      "location": "Rruga Abdullah Tahiri, Qendra, Gjilan, Kosovë.",
+      "hours": "E hënë – e Premte: 08:00 – 20:00 E Shtunë: 08:00 – 14:00",
+      "search_query": "Bibloteka e Qytetit \"Fan S Noli\", Sheshi \"A Tahiri\" pn, 60000 Rruga Abdullah Tahiri, Gjilan",
+      "keywords": "library, books, reading, education, study, literature, Fan S. Noli, public library, culture, learning, Gjilan, Kosovo, library building",
+      "photo": "landmarks/images.jpg",
+      "created_at": "2026-07-07T19:52:36.727Z",
+      "updated_at": "2026-07-07T22:51:35.753Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 11,
+    "fields": {
+      "name": "Busti i Sylë Zarbincës",
+      "slug": "busti-i-syle-zarbinces",
+      "category": "Monument",
+      "description": "Busti i Sylë Zarbincës ndodhet në qendër të Gjilanit dhe është vendosur për të nderuar jetën dhe veprën e tij. Sylë Zarbinca njihet për angazhimin në mbrojtjen e kufirit shqiptar dhe për mbështetjen e Mulla Idriz Gjilanit në mbrojtjen e popullatës shqiptare. Monumenti është një pikë me rëndësi historike dhe kulturore në qytet.",
+      "description_short": "Bust përkujtimor kushtuar atdhetarit dhe luftëtarit Sylë Zarbinca.",
+      "purpose": "Nderimi i figurës së Sylë Zarbincës.\r\nRuajtja e kujtesës historike.\r\nPromovimi i trashëgimisë kombëtare.\r\nZhvillimi i ceremonive dhe homazheve përkujtimore.",
+      "history": "Busti u inaugurua më 28 nëntor 2018 në një ceremoni zyrtare në qendër të Gjilanit. Vendosja e tij synoi të përkujtojë kontributin e Sylë Zarbincës në mbrojtjen e shqiptarëve dhe të identitetit kombëtar gjatë viteve të Luftës sëDytë Botërore.",
+      "year": "2018 (u inaugurua më 28 nëntor 2018).",
+      "importance": "Busti i Sylë Zarbincës është ngritur për të nderuar kontributin e tij në mbrojtjen e popullatës shqiptare dhe të territorit shqiptar gjatë Luftës së Dytë Botërore. Ai përfaqëson një nga monumentet përkujtimore të rëndësishme në qendër të Gjilanit.",
+      "location": "Qendra e qytetit, Gjilan, Kosovë",
+      "hours": "24/7",
+      "search_query": "Busti i Sylë Zarbincës, Gjilan, Kosovo",
+      "keywords": "Sylë Zarbinca, bust, monument, memorial, hero, patriot, sculpture, Gjilan, Kosovo, historical monument",
+      "photo": "landmarks/images_6.jpg",
+      "created_at": "2026-07-08T00:39:10.760Z",
+      "updated_at": "2026-07-08T00:39:10.760Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 10,
+    "fields": {
+      "name": "Kompleksi Memorial \"Kodra e Dëshmorëve\"",
+      "slug": "kompleksi-memorial-kodra-e-deshmoreve",
+      "category": "Monument Memorial",
+      "description": "Kompleksi Memorial \"Kodra e Dëshmorëve\" përfshin varrezat e dëshmorëve, monumente përkujtimore dhe hapësira për zhvillimin e ceremonive zyrtare. Ai vizitohet rregullisht nga qytetarët, familjarët e dëshmorëve, delegacionet shtetërore dhe nxënësit, veçanërisht gjatë datave të rëndësishme historike.",
+      "description_short": "Kompleks memorial kushtuar dëshmorëve të luftës për lirinë e Kosovës.",
+      "purpose": "Nderimi i dëshmorëve të Kosovës.\r\nRuajtja e kujtesës historike.\r\nOrganizimi i homazheve dhe ceremonive përkujtimore.\r\nEdukimi i brezave të rinj për historinë e vendit.",
+      "history": "Kompleksi u ndërtua pas përfundimit të Luftës së Kosovës për të përkujtuar dëshmorët e Komunës së Gjilanit dhe të rajonit të Anamoravës. Me kalimin e viteve është zgjeruar dhe mirëmbajtur nga Komuna e Gjilanit, duke u shndërruar në një nga memorialet më të rëndësishme të qytetit.",
+      "year": "1999–2000 (kompleksi u ngrit pas Luftës së Kosovës për të përkujtuar dëshmorët)",
+      "importance": "Kompleksi Memorial \"Kodra e Dëshmorëve\" është një nga vendet më të rëndësishme përkujtimore në Gjilan. Ai nderon dëshmorët e rënë për lirinë e Kosovës dhe shërben si vend për homazhe, ceremoni shtetërore dhe aktivitete përkujtimore.",
+      "location": "Kodra e Dëshmorëve, Gjilan, Kosovë",
+      "hours": "24/7",
+      "search_query": "FF55+45Q, Rruga Varreave e Dëshmorëve, Gjilan 60000",
+      "keywords": "memorial, martyrs cemetery, Kodra e Dëshmorëve, monument, remembrance, Kosovo Liberation Army, UÇK, Gjilan, Kosovo, memorial park, heroes",
+      "photo": "landmarks/images_1_J4MpNYJ.jpg",
+      "created_at": "2026-07-08T00:33:10.731Z",
+      "updated_at": "2026-07-08T00:33:10.731Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 12,
+    "fields": {
+      "name": "Komuna e Gjilanit",
+      "slug": "komuna-e-gjilanit",
+      "category": "Institucion Publik",
+      "description": "Komuna e Gjilanit ofron shërbime administrative për qytetarët, përfshirë urbanizmin, arsimin, shëndetësinë, financat, shërbimet publike, kulturën dhe zhvillimin ekonomik. Në këtë objekt ndodhen zyrat e kryetarit dhe drejtorive komunale",
+      "description_short": "Selia e administratës komunale të Gjilanit.",
+      "purpose": "Administrimi i komunës.\r\nOfrimi i shërbimeve publike.\r\nMenaxhimi i zhvillimit lokal.\r\nShërbime për qytetarët.\r\nHistory",
+      "history": "Komuna e Gjilanit është institucioni që udhëheq administrimin lokal të qytetit dhe fshatrave përreth, duke ofruar shërbime sipas legjislacionit të Kosovës.",
+      "year": "Objekti aktual është pjesë e administratës moderne komunale.",
+      "importance": "Institucioni kryesor i qeverisjes lokale në Komunën e Gjilanit.",
+      "location": "Bulevardi i Pavarësisë, Gjilan, Kosovë",
+      "hours": "08:00 – 16:00 (E hënë – E premte)",
+      "search_query": "Komuna e Gjilanit, Kosovo",
+      "keywords": "municipality, city hall, local government, administration, mayor, Gjilan, Kosovo",
+      "photo": "landmarks/images_4_F7gXOkB.jpg",
+      "created_at": "2026-07-08T01:03:39.018Z",
+      "updated_at": "2026-07-08T01:03:39.018Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 8,
+    "fields": {
+      "name": "Monumenti i Agim Ramadanit",
+      "slug": "monumenti-i-agim-ramadanit",
+      "category": "Monument",
+      "description": "Monumenti është vendosur në qendër të Gjilanit për të nderuar jetën dhe veprën e Agim Ramadanit. Ai është një pikë e rëndësishme përkujtimore ku mbahen homazhe dhe aktivitete përkujtimore gjatë festave kombëtare.",
+      "description_short": "Monument në nder të Heroit të Kosovës Agim Ramadani.",
+      "purpose": "Nderimi i Heroit të Kosovës.\r\nRuajtja e kujtesës historike.\r\nOrganizimi i ceremonive përkujtimore.",
+      "history": "Monumenti u ngrit pas luftës së Kosovës për të përkujtuar kontributin e Agim Ramadanit në luftën çlirimtare.",
+      "year": "1999",
+      "importance": "Monument kushtuar Heroit të Kosovës Agim Ramadani, një nga figurat më të njohura të luftës për lirinë e Kosovës.",
+      "location": "Sheshi Agim Ramadani, Qendra, Gjilan, Kosovë",
+      "hours": "24/7",
+      "search_query": "Permendorja Agim Ramadani, Gjilan 60000",
+      "keywords": "Agim Ramadani, monument, statue, hero, memorial, Kosovo, Gjilan, sculpture",
+      "photo": "landmarks/images_1.jpg",
+      "created_at": "2026-07-07T23:52:55.377Z",
+      "updated_at": "2026-07-07T23:52:55.377Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 5,
+    "fields": {
+      "name": "Njësia Profesionale e Zjarrfikjes dhe Shpëtimit – Gjilan",
+      "slug": "sheshi-qendror-gjilanit",
+      "category": "Siguri Publike",
+      "description": "Njësia Profesionale e Zjarrfikjes dhe Shpëtimit në Gjilan ofron shërbime emergjente për shuarjen e zjarreve, shpëtimin e personave, ndërhyrjet gjatë aksidenteve në komunikacion, përmbytjeve dhe fatkeqësive të tjera. Njësia është e pajisur me automjete zjarrfikëse dhe pajisje të specializuara dhe bashkëpunon me Policinë e Kosovës, institucionet shëndetësore dhe Agjencinë e Menaxhimit Emergjent.",
+      "description_short": "Shërbimi kryesor i zjarrfikjes dhe shpëtimit që vepron 24 orë në ditë në Gjilan.",
+      "purpose": "Shuarja e zjarreve.\r\nShpëtimi i personave në rrezik.\r\nNdërhyrja në aksidente trafiku.\r\nNdihma gjatë përmbytjeve dhe fatkeqësive natyrore.\r\nMbrojtja e jetës, pronës dhe mjedisit.",
+      "history": "Shërbimi i zjarrfikjes në Gjilan ka funksionuar për shumë dekada, ndërsa pas vitit 1999 u organizua në kuadër të institucioneve të Kosovës. Sot Njësia Profesionale e Zjarrfikjes dhe Shpëtimit është pjesë e sistemit të menaxhimit të emergjencave dhe ofron shërbime për Gjilanin dhe zonat përreth.",
+      "year": "1999 (si pjesë e organizimit modern të shërbimit pas luftës",
+      "importance": "Njësia Profesionale e Zjarrfikjes dhe Shpëtimit është institucioni përgjegjës për reagimin ndaj zjarreve, aksidenteve, fatkeqësive natyrore dhe situatave të tjera emergjente në Komunën e Gjilanit.",
+      "location": "Gjilan, Kosovë",
+      "hours": "24/7",
+      "search_query": "FF58+7PX, Lidhja e Prizrenit, Gjilan 60000",
+      "keywords": "Fire station, firefighters, fire brigade, emergency, rescue, fire truck, civil protection, emergency services, Gjilan, Kosovo",
+      "photo": "landmarks/images_4_1jBzsef.jpg",
+      "created_at": "2026-07-07T19:52:36.751Z",
+      "updated_at": "2026-07-07T23:32:09.018Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 9,
+    "fields": {
+      "name": "Shtatorja E Idriz Seferit",
+      "slug": "shtatorja-e-idriz-seferit",
+      "category": "Monument",
+      "description": "Shtatorja e Idriz Seferit ndodhet në qendrën e Gjilanit dhe përkujton veprimtarinë e një prej udhëheqësve më të njohur të kryengritjeve shqiptare në fillim të shekullit XX. Ajo është një pikë e rëndësishme orientimi dhe një vend ku zhvillohen homazhe dhe aktivitete përkujtimore gjatë festave kombëtare.",
+      "description_short": "Shtatore kushtuar heroit kombëtar Idriz Seferi, e vendosur në qendër të Gjilanit.",
+      "purpose": "Nderimi i Heroit Kombëtar Idriz Seferi.\r\nRuajtja e trashëgimisë historike.\r\nOrganizimi i ceremonive dhe homazheve.\r\nPromovimi i identitetit kulturor dhe kombëtar.",
+      "history": "Idriz Seferi (1847–1927) ishte një udhëheqës i njohur i kryengritjeve shqiptare kundër Perandorisë Osmane dhe një figurë e rëndësishme e lëvizjes kombëtare shqiptare. Shtatorja e tij u zbulua më 28 nëntor 2017 në qendër të Gjilanit, në kuadër të shënimit të Ditës së Flamurit.",
+      "year": "2017 (u inaugurua më 28 Nëntor 2017).",
+      "importance": "Një nga monumentet më të rëndësishme në Gjilan, kushtuar heroit kombëtar Idriz Seferi. Shtatorja është një simbol i historisë, lirisë dhe identitetit kombëtar shqiptar.",
+      "location": "Sheshi Idriz Seferi, Qendra, Gjilan, Kosovë",
+      "hours": "24/7",
+      "search_query": "Shtatorja e Idriz Seferit, Gjilan, Kosovo",
+      "keywords": "Idriz Seferi, statue, monument, hero, memorial, Albanian hero, Gjilan, Kosovo, sculpture, city center, landmark",
+      "photo": "landmarks/images_y5IxNcD.jpg",
+      "created_at": "2026-07-07T23:58:32.846Z",
+      "updated_at": "2026-07-07T23:58:32.846Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 6,
+    "fields": {
+      "name": "Soliteri i Gjilanit",
+      "slug": "parku-i-gjilanit",
+      "category": "Ndërtesë historike",
+      "description": "Soliteri i Gjilanit është një ndërtesë banimi shumëkatëshe e vendosur në zemër të qytetit. Me 13 kate dhe 55 banesa, ai për shumë vite ishte ndërtesa më e lartë në Gjilan. Përveç funksionit të banimit, në katin e fundit dikur ishte e vendosur edhe Radio Gjilani. Sot Soliteri mbetet një pikë e rëndësishme orientimi dhe një simbol i zhvillimit urban të qytetit.",
+      "description_short": "Ndërtesa shumëkatëshe më ikonike e Gjilanit dhe një nga simbolet kryesore të qytetit.",
+      "purpose": "Ndërtesë kolektive banimi.\r\nPikë orientimi në qendër të qytetit.\r\nSimbol arkitektonik dhe urban i Gjilanit.",
+      "history": "Soliteri u ndërtua gjatë viteve 1970 si pjesë e zgjerimit urban të Gjilanit. Në atë kohë konsiderohej ndërtesa më moderne e qytetit dhe ishte ndër objektet e para me ashensor. Banesat iu ndanë punonjësve të institucioneve publike, mjekëve, profesorëve, inxhinierëve dhe profesionistëve të tjerë. Në vitin 2025 filloi projekti për rinovimin dhe fasadimin e objektit.",
+      "year": "Rreth viteve 1970 (i ndërtuar gjatë periudhës së zhvillimit urban të Gjilanit)",
+      "importance": "Soliteri është një nga simbolet më të njohura të Gjilanit dhe për dekada ka qenë ndërtesa më e lartë e qytetit. Silueta e tij është bërë pjesë e identitetit urban të Gjilanit.",
+      "location": "Qendra e qytetit, Rruga Idriz Seferi, Gjilan, Kosovë",
+      "hours": "24/7 (objekt banimi – i dukshëm nga jashtë në çdo kohë)",
+      "search_query": "Caffe Bar 2000, Bulevardi i Pavaresise, Sheshi i Pavaresise, 60000",
+      "keywords": "soliteri, tower, apartment building, landmark, high rise, residential building, Gjilan, Kosovo, city center, architecture, urban l",
+      "photo": "landmarks/images_2.jpg",
+      "created_at": "2026-07-07T19:52:36.761Z",
+      "updated_at": "2026-07-07T23:15:26.599Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 7,
+    "fields": {
+      "name": "Spitali i Përgjithshëm i Gjilanit",
+      "slug": "spitali-i-pergjithshem-i-gjilanit",
+      "category": "Shëndetësi",
+      "description": "Institucioni kryesor spitalor në rajonin e Gjilanit, me repartet e kirurgjisë, internës, pediatrisë, gjinekologjisë, ortopedisë, emergjencës dhe laboratorëve diagnostikues.",
+      "description_short": "Spitali rajonal që ofron shërbime shëndetësore për Anamoravën.",
+      "purpose": "Ofrimi i shërbimeve spitalore dhe emergjente.",
+      "history": "Një nga institucionet më të rëndësishme shëndetësore në lindje të Kosovës, që është zgjeruar ndër vite me reparte dhe teknologji moderne.",
+      "year": "1958",
+      "importance": "Shumë e lartë",
+      "location": "Gjilan, Kosovë",
+      "hours": "24/7",
+      "search_query": "FF57+8FH, Идриза Сеферија, Гњилане 60000",
+      "keywords": "hospital, health, emergency, surgery, medicine, doctor, clinic, healthcare, gjilan hospital",
+      "photo": "landmarks/images_5.jpg",
+      "created_at": "2026-07-07T22:36:30.308Z",
+      "updated_at": "2026-07-07T22:36:30.308Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 3,
+    "fields": {
+      "name": "Stacioni Policor Gjilan",
+      "slug": "busti-agim-ramadani",
+      "category": "Siguri Publike",
+      "description": "Stacioni Policor Gjilan është pjesë e Drejtorisë Rajonale të Policisë së Kosovës dhe mbulon territorin e Komunës së Gjilanit. Në këtë stacion ofrohen shërbime si pranimi i kallëzimeve, hetimi i veprave penale, patrullimi, menaxhimi i trafikut, reagimi ndaj rasteve emergjente dhe shërbime të tjera për qytetarët. Policia bashkëpunon ngushtë me institucionet lokale dhe komunitetin për ruajtjen e rendit dhe sigurisë.",
+      "description_short": "Institucioni kryesor policor në Gjilan që ofron shërbime të sigurisë publike gjatë 24 orëve.",
+      "purpose": "Ruajtja e rendit dhe qetësisë publike.\r\nParandalimi dhe hetimi i veprave penale.\r\nMenaxhimi i trafikut rrugor.\r\nReagimi ndaj rasteve emergjente.\r\nOfrimi i shërbimeve policore për qytetarët.",
+      "history": "Pas luftës në Kosovë, në vitin 1999 u themelua Policia e Kosovës. Stacioni Policor Gjilan është zhvilluar si pjesë e Drejtorisë Rajonale të Gjilanit dhe sot ofron shërbime moderne të sigurisë për qytetin dhe zonat përreth.",
+      "year": "1999 (pas themelimit të Policisë së Kosovës)",
+      "importance": "Stacioni Policor i Gjilanit është institucioni kryesor i sigurisë publike në komunën e Gjilanit. Ai ofron shërbime policore për qytetarët, garanton rendin dhe sigurinë publike dhe bashkëpunon me komunitetin për parandalimin e kriminalitetit.",
+      "location": "Rruga Lufta e Mulla Idriz Gjilanit, Gjilan, Kosovë",
+      "hours": "24/7",
+      "search_query": "FF79+6WW Police Station, Mulla Idrizi St, 60000",
+      "keywords": "Pas luftës në Kosovë, në vitin 1999 u themelua Policia e Kosovës. Stacioni Policor Gjilan është zhvilluar si pjesë e Drejtorisë Rajonale të Gjilanit dhe sot ofron shërbime moderne të sigurisë për qytetin dhe zonat përreth.",
+      "photo": "landmarks/images_4.jpg",
+      "created_at": "2026-07-07T19:52:36.734Z",
+      "updated_at": "2026-07-07T23:21:20.360Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 1,
+    "fields": {
+      "name": "Teatri i Qytetit të Gjilanit",
+      "slug": "teatri-i-gjilanit",
+      "category": "Kulturë",
+      "description": "Teatri i Qytetit të Gjilanit është institucioni kryesor i artit skenik në komunën e Gjilanit. Ai organizon drama, komedi, shfaqje për fëmijë, festivale dhe projekte kulturore, duke bashkëpunuar me regjisorë dhe aktorë nga Kosova dhe rajoni. Teatri ka një histori të pasur artistike dhe vazhdon të jetë një qendër e rëndësishme për promovimin e kulturës dhe edukimin artistik të publikut.",
+      "description_short": "Teatri publik i Gjilanit që organizon shfaqje teatrore, festivale dhe aktivitete kulturore gjatë gjithë vitit.",
+      "purpose": "Organizimi i shfaqjeve teatrore.\r\nPromovimi i artit dhe kulturës.\r\nMbështetja e artistëve dhe krijuesve.\r\nEdukimi kulturor i fëmijëve dhe të rinjve.\r\nOrganizimi i festivaleve dhe ngjarjeve artistike.",
+      "history": "Veprimtaria e teatrit filloi në vitin 1944 me shfaqjen \"Vllazëri e Interes\" të Kristo Floqit. Gjatë dekadave në vijim, repertori u zgjerua me vepra të autorëve shqiptarë dhe ndërkombëtarë. Në fillim të viteve 1970 u hodhën themelet e teatrit profesionist, ndërsa më 20 janar 2004 institucioni fitoi statusin e teatrit profesionist. Sot ai vazhdon të jetë një nga institucionet më aktive kulturore në Kosovë.",
+      "year": "1944",
+      "importance": "Një nga institucionet më të rëndësishme kulturore dhe teatrore në Kosovën lindore, me traditë të gjatë në zhvillimin e artit skenik dhe jetës kulturore të Gjilanit.",
+      "location": "Sheshi \"Agim Ramadani\", Qendra, Gjilan, Kosovë",
+      "hours": "E hënë – E premte: 08:30 – 16:30 (orari administrativ; shfaqjet zhvillohen sipas repertorit).",
+      "search_query": "Theatre of Gjilan, Gjilan 60000",
+      "keywords": "theater, theatre, stage, drama, actors, performance, culture, art, auditorium, concert hall, Gjilan, Kosovo, public theater, play, festival",
+      "photo": "landmarks/1-1.webp",
+      "created_at": "2026-07-07T19:52:36.718Z",
+      "updated_at": "2026-07-07T22:47:02.972Z"
+    }
+  },
+  {
+    "model": "guide.landmark",
+    "pk": 4,
+    "fields": {
+      "name": "Universiteti Publik \"Kadri Zeka\"",
+      "slug": "xhamia-carshise",
+      "category": "Edukim",
+      "description": "Universiteti Publik \"Kadri Zeka\" është një institucion publik i arsimit të lartë me seli në Gjilan. Ai u themelua në vitin 2013 dhe vazhdon traditën shumëvjeçare të arsimit të lartë në qytet. Universiteti ofron programe studimi në nivelet bachelor dhe master në fusha si edukimi, ekonomia, drejtësia, shkencat kompjuterike, shkencat aplikative dhe shkencat sociale. Përveç mësimdhënies, universiteti zhvillon projekte kërkimore, bashkëpunime ndërkombëtare dhe aktivitete shkencore e kulturore.",
+      "description_short": "Xhami osmane me histori të pasur.",
+      "purpose": "Ofrimi i arsimit të lartë cilësor.\r\nZhvillimi i kërkimeve shkencore.\r\nPërgatitja e kuadrove profesionale.\r\nBashkëpunimi me universitete vendore dhe ndërkombëtare.\r\nKontributi në zhvillimin ekonomik dhe shoqëror të rajonit.",
+      "history": "Universiteti Publik \"Kadri Zeka\" është një institucion publik i arsimit të lartë me seli në Gjilan. Ai u themelua në vitin 2013 dhe vazhdon traditën shumëvjeçare të arsimit të lartë në qytet. Universiteti ofron programe studimi në nivelet bachelor dhe master në fusha si edukimi, ekonomia, drejtësia, shkencat kompjuterike, shkencat aplikative dhe shkencat sociale. Përveç mësimdhënies, universiteti zhvillon projekte kërkimore, bashkëpunime ndërkombëtare dhe aktivitete shkencore e kulturore.",
+      "year": "2013 (Universiteti u themelua më 6 mars 2013)",
+      "importance": "Universiteti Publik \"Kadri Zeka\" është institucioni kryesor i arsimit të lartë në rajonin e Anamoravës. Ai ofron studime bachelor dhe master, zhvillon kërkime shkencore dhe kontribuon në përgatitjen e profesionistëve në fusha të ndryshme.",
+      "location": "Rruga Zija Shemsiu, Gjilan 60000, Kosovë",
+      "hours": "E hënë – e premte: 08:00 – 16:00",
+      "search_query": "Universiteti Publik \"Kadri Zeka\", nn str .”Zija Shemsiu, 60000",
+      "keywords": "university, public university, Kadri Zeka, UKZ, education, faculty, campus, students, higher education, lecture halls, research, Gjilan, Kosovo",
+      "photo": "landmarks/images.png",
+      "created_at": "2026-07-07T19:52:36.742Z",
+      "updated_at": "2026-07-07T23:04:59.682Z"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 1,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images_1.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 2,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images_7.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 3,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 4,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images_6.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 5,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images_4.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 6,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images_5.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 7,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images_2.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 8,
+    "fields": {
+      "landmark": 7,
+      "image": "landmarks/gallery/images_3.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 9,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_1_f9WsFCJ.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 10,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_4_E2ff50i.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 11,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_3_baOo0t4.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 12,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_7_KyvwPMc.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 13,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_9.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 14,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_OWJYfCr.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 15,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_8.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 16,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_6_kRZtbnS.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 17,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_5_dLb0e6O.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 18,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/images_2_AL6bJx2.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 19,
+    "fields": {
+      "landmark": 1,
+      "image": "landmarks/gallery/1-1.webp"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 20,
+    "fields": {
+      "landmark": 2,
+      "image": "landmarks/gallery/images_3_tHum9JI.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 21,
+    "fields": {
+      "landmark": 2,
+      "image": "landmarks/gallery/images_2_EuXVMeS.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 22,
+    "fields": {
+      "landmark": 2,
+      "image": "landmarks/gallery/images_1_tVFpDtD.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 23,
+    "fields": {
+      "landmark": 2,
+      "image": "landmarks/gallery/images_4_nWwA6t4.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 24,
+    "fields": {
+      "landmark": 4,
+      "image": "landmarks/gallery/images_1_s2nyg4T.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 25,
+    "fields": {
+      "landmark": 4,
+      "image": "landmarks/gallery/images_4_2orHPrd.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 26,
+    "fields": {
+      "landmark": 4,
+      "image": "landmarks/gallery/images_ckOZ0tU.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 27,
+    "fields": {
+      "landmark": 4,
+      "image": "landmarks/gallery/images_5_2W8UIIP.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 28,
+    "fields": {
+      "landmark": 4,
+      "image": "landmarks/gallery/images_2_e9ucxQM.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 29,
+    "fields": {
+      "landmark": 4,
+      "image": "landmarks/gallery/images_3_NLBsvCd.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 30,
+    "fields": {
+      "landmark": 6,
+      "image": "landmarks/gallery/images_2_dvgCOQQ.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 31,
+    "fields": {
+      "landmark": 6,
+      "image": "landmarks/gallery/images_3_AcLZNeS.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 32,
+    "fields": {
+      "landmark": 6,
+      "image": "landmarks/gallery/images_6_PBG0GZT.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 33,
+    "fields": {
+      "landmark": 6,
+      "image": "landmarks/gallery/images_lsn159n.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 34,
+    "fields": {
+      "landmark": 6,
+      "image": "landmarks/gallery/images_1_HdjrmVk.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 35,
+    "fields": {
+      "landmark": 3,
+      "image": "landmarks/gallery/images_2_HahDe7p.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 36,
+    "fields": {
+      "landmark": 3,
+      "image": "landmarks/gallery/images_4_MTHv5HA.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 37,
+    "fields": {
+      "landmark": 3,
+      "image": "landmarks/gallery/images_NoUweeZ.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 38,
+    "fields": {
+      "landmark": 3,
+      "image": "landmarks/gallery/images_1_MBciXDI.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 39,
+    "fields": {
+      "landmark": 5,
+      "image": "landmarks/gallery/images_2_sjReyzZ.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 40,
+    "fields": {
+      "landmark": 5,
+      "image": "landmarks/gallery/images_dX013o6.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 41,
+    "fields": {
+      "landmark": 5,
+      "image": "landmarks/gallery/images_1_3OyHGH9.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 42,
+    "fields": {
+      "landmark": 5,
+      "image": "landmarks/gallery/images_4_lyPlt4H.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 43,
+    "fields": {
+      "landmark": 5,
+      "image": "landmarks/gallery/images_3_StThAS0.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 44,
+    "fields": {
+      "landmark": 8,
+      "image": "landmarks/gallery/images_2_HJ1odu4.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 45,
+    "fields": {
+      "landmark": 8,
+      "image": "landmarks/gallery/images_1_A4s65MS.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 46,
+    "fields": {
+      "landmark": 8,
+      "image": "landmarks/gallery/images_ifZAQHH.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 47,
+    "fields": {
+      "landmark": 8,
+      "image": "landmarks/gallery/images_3_XaxblwJ.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 48,
+    "fields": {
+      "landmark": 8,
+      "image": "landmarks/gallery/Shtatorja_e_Agim_Ramadanit.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 49,
+    "fields": {
+      "landmark": 9,
+      "image": "landmarks/gallery/images_2_bpCEqCC.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 50,
+    "fields": {
+      "landmark": 9,
+      "image": "landmarks/gallery/images_1_TgYdbRg.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 51,
+    "fields": {
+      "landmark": 9,
+      "image": "landmarks/gallery/images_LM3a7UH.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 52,
+    "fields": {
+      "landmark": 9,
+      "image": "landmarks/gallery/images_4_Mgbo5uc.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 53,
+    "fields": {
+      "landmark": 10,
+      "image": "landmarks/gallery/images_1_v37hbT5.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 54,
+    "fields": {
+      "landmark": 10,
+      "image": "landmarks/gallery/images_3_HTRvg1z.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 55,
+    "fields": {
+      "landmark": 10,
+      "image": "landmarks/gallery/images_5_cGp2Ifg.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 56,
+    "fields": {
+      "landmark": 10,
+      "image": "landmarks/gallery/images_2_28Kh332.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 57,
+    "fields": {
+      "landmark": 10,
+      "image": "landmarks/gallery/images_FV9i2H1.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 58,
+    "fields": {
+      "landmark": 10,
+      "image": "landmarks/gallery/images_4_3O4fTZG.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 59,
+    "fields": {
+      "landmark": 11,
+      "image": "landmarks/gallery/images_6_xZeM0cL.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 60,
+    "fields": {
+      "landmark": 11,
+      "image": "landmarks/gallery/images_Ck5KrME.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 61,
+    "fields": {
+      "landmark": 11,
+      "image": "landmarks/gallery/images_1_xfwne2J.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 62,
+    "fields": {
+      "landmark": 12,
+      "image": "landmarks/gallery/images_2_Ooh4NVm.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 63,
+    "fields": {
+      "landmark": 12,
+      "image": "landmarks/gallery/images_1_63lz4tx.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 64,
+    "fields": {
+      "landmark": 12,
+      "image": "landmarks/gallery/images_3_xBhm06q.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 65,
+    "fields": {
+      "landmark": 12,
+      "image": "landmarks/gallery/images_4_MASUgSI.jpg"
+    }
+  },
+  {
+    "model": "guide.placeimage",
+    "pk": 66,
+    "fields": {
+      "landmark": 12,
+      "image": "landmarks/gallery/images_b2df4YC.jpg"
+    }
+  },
+  {
+    "model": "guide.blogpost",
+    "pk": 4,
+    "fields": {
+      "title": "Nisin punimet për transformimin e Bulevardit të Qytetit në Gjilan",
+      "slug": "nisin-punimet-per-transformimin-e-bulevardit-te-qytetit-ne-gjilan",
+      "content": "Komuna e Gjilanit ka filluar punimet për projektin \"Bulevardi i Qytetit\", një nga investimet më të mëdha infrastrukturore dhe urbane të viteve të fundit. Projekti synon transformimin e qendrës së qytetit përmes ndërtimit të një bulevardi modern, zgjerimit të hapësirave për këmbësorë, krijimit të zonave të gjelbra dhe përmirësimit të infrastrukturës publike. Në kuadër të këtij projekti janë planifikuar shëtitore të reja, ulëse, ndriçim modern, shtigje për biçikleta dhe ambiente rekreative për qytetarët. Gjithashtu, projekti parasheh riorganizimin e trafikut, ndërtimin e një objekti të ri të administratës komunale dhe krijimin e një qendre urbane më funksionale dhe më tërheqëse për banorët dhe vizitorët.\r\n\r\nSipas Komunës së Gjilanit, ky investim do të ndikojë në përmirësimin e cilësisë së jetës, zhvillimin ekonomik dhe rritjen e atraktivitetit të qytetit. Punimet do të realizohen në faza për të minimizuar ndikimin në qarkullimin e qytetarëve dhe bizneseve.\r\n\r\nPas përfundimit të projektit, Bulevardi i Qytetit pritet të jetë një nga hapësirat publike më moderne në Kosovë, duke ofruar kushte më të mira për lëvizje, rekreacion dhe organizimin e aktiviteteve kulturore e shoqërore.",
+      "excerpt": "Komuna e Gjilanit ka nisur realizimin e projektit \"Bulevardi i Qytetit\", një investim që synon modernizimin e qendrës së qytetit me hapësira të reja publike, gjelbërim dhe infrastrukturë bashkëkohore.",
+      "author": "Admin",
+      "category": "Lajme",
+      "image": "blog/Screenshot_2026-07-08_031454.png",
+      "created_at": "2026-07-08T01:16:44.484Z",
+      "updated_at": "2026-07-18T15:43:08.428Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "guide.blogpost",
+    "pk": 3,
+    "fields": {
+      "title": "Restaurant Planet në Gjilan prezanton ambientet e reja dhe zgjeron ofertën gastronomike",
+      "slug": "restoranti-kulla-gjilan",
+      "content": "Restaurant Planet, një nga restorantet më të njohura në Gjilan, ka prezantuar ambientet e përmirësuara dhe ofertën e re gastronomike për vizitorët.\r\n\r\nSipas prezantimeve të publikuara nga restoranti, investimet e fundit janë fokusuar në modernizimin e hapësirave të brendshme dhe të jashtme, krijimin e një ambienti më komod për familjet dhe organizimin e eventeve të ndryshme. Gjithashtu është zgjeruar menuja me specialitete tradicionale dhe ndërkombëtare, duke u ofruar mysafirëve më shumë zgjedhje.\r\n\r\nRestaurant Planet vazhdon të jetë një nga destinacionet më të frekuentuara për dreka familjare, darka biznesi dhe organizimin e ahengjeve në rajonin e Gjilanit. Me ambientin modern dhe shërbimin profesional, restoranti synon të ofrojë një eksperiencë cilësore për çdo vizitor.",
+      "excerpt": "Restaurant Planet në Gjilan ka prezantuar ambientet e rinovuara dhe një menu të zgjeruar, duke ofruar një përvojë më moderne për vizitorët.",
+      "author": "Admin",
+      "category": "Gastronomi",
+      "image": "blog/Planet-Resort.jpg",
+      "created_at": "2026-07-07T19:52:36.795Z",
+      "updated_at": "2026-07-08T01:21:52.346Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "guide.blogpost",
+    "pk": 2,
+    "fields": {
+      "title": "Hapja e Shkollave të Reja Sportive",
+      "slug": "shkolla-re-sportive-gjilan",
+      "content": "Komuna e Gjilanit ka investuar në dy shkolla të reja sportive: shkolla e futbollit 'Gjilani FC' dhe shkolla e basketbollit. Këto shkolla ofrojnë trajnim professional për fëmijët nga mosha 6 vjeç e lart.",
+      "excerpt": "Komuna e Gjilanit hap dy shkolla të reja sportive për fëmijët e qytetit.",
+      "author": "Admin",
+      "category": "",
+      "image": "blog/Sport.jpg",
+      "created_at": "2026-07-07T19:52:36.787Z",
+      "updated_at": "2026-07-08T01:23:05.343Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "guide.blogpost",
+    "pk": 1,
+    "fields": {
+      "title": "Festivali i Kulturës Gjilanase 2026",
+      "slug": "festivali-kultures-gjilanase-2026",
+      "content": "Festivali vjetor i kulturës gjilanase mbledh artistë dhe vizitorë nga e gjithë Kosova. Ky festival 2026 do të ketë ekspozita artesh, shfaqje teatrore, koncerte muzike tradicionale dhe bashkëkohore, si dhe aktivitete për fëmijë. Festivali mbahet çdo vit dhe është bërë ngjarje e rëndësishme kulturore.",
+      "excerpt": "Festivali vjetor i kulturës gjilanase do të mbahet nga 15-20 korrik 2026 me ngjarje të shumta.",
+      "author": "Admin",
+      "category": "",
+      "image": "blog/Flaka.jpg",
+      "created_at": "2026-07-07T19:52:36.778Z",
+      "updated_at": "2026-07-08T01:26:03.074Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 1,
+    "fields": {
+      "question": "Si mund të arrij në Gjilan nga Prishtina?",
+      "answer": "Gjilani ndodhet rreth 45 km nga Prishtina. Mund të udhëtoni me makinë përmes autostradës R7 (rreth 40-50 minuta), ose me autobus të linjës Prishtinë-Gjilan që niset rregullisht nga stacioni kryesor i autobusëve në Prishtinë.",
+      "order": 0,
+      "is_published": true,
+      "created_at": "2026-07-09T11:18:59.958Z",
+      "updated_at": "2026-07-09T11:55:56.764Z"
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 6,
+    "fields": {
+      "question": "a mundem te shtoj objekte te cilat nese kam njohuri dhe nuk jane ne faqe te ndihmoj duke shtuar te dhena te perditesuara dhe per objektet te cilat jane me informacione te kaluara",
+      "answer": "po mudneni ju lutem na kontaktoni ne faqene kontaktit dhe ne do ju kontaktojme dhe do te jemi ne kontakt te vazhdueshem nga email adresa",
+      "order": 0,
+      "is_published": false,
+      "created_at": "2026-07-09T11:52:28.150Z",
+      "updated_at": "2026-07-18T16:06:59.039Z"
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 9,
+    "fields": {
+      "question": "Pershendetje",
+      "answer": "",
+      "order": 0,
+      "is_published": false,
+      "created_at": "2026-07-09T18:03:09.648Z",
+      "updated_at": "2026-07-09T18:03:09.648Z"
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 10,
+    "fields": {
+      "question": "Ckemi",
+      "answer": "",
+      "order": 0,
+      "is_published": false,
+      "created_at": "2026-07-09T18:10:14.563Z",
+      "updated_at": "2026-07-09T18:10:14.564Z"
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 2,
+    "fields": {
+      "question": "Cilat janë objektet kryesore turistike që duhet t'i vizitoj në Gjilan?",
+      "answer": "Disa nga vendet më të vizituara janë Xhamia e Madhe (Xhamia e Hasan Pashës), Kalaja e Gjilanit, Muzeu i Gjilanit, si dhe sheshi qendror i qytetit. Të gjitha këto i gjeni të listuara me detaje në seksionin \"Objektet\" të faqes.",
+      "order": 1,
+      "is_published": true,
+      "created_at": "2026-07-09T11:18:59.958Z",
+      "updated_at": "2026-07-09T11:18:59.958Z"
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 3,
+    "fields": {
+      "question": "A ka nevojë për biletë hyrjeje për t'i vizituar objektet e Gjilanit?",
+      "answer": "Shumica e objekteve dhe monumenteve publike në Gjilan mund të vizitohen falas. Për muze ose vizita të organizuara me udhërrëfyes mund të ketë një pagesë simbolike — kontrolloni faqen e secilit objekt ose na kontaktoni për informacione të sakta.",
+      "order": 2,
+      "is_published": true,
+      "created_at": "2026-07-09T11:18:59.958Z",
+      "updated_at": "2026-07-09T11:18:59.958Z"
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 4,
+    "fields": {
+      "question": "Si funksionon njohja e objekteve me anë të fotografisë?",
+      "answer": "Nga faqja kryesore, nëse jeni të kyçur në llogarinë tuaj, mund të bëni një fotografi ose të ngarkoni një imazh të një objekti/monumenti në Gjilan, dhe sistemi përpiqet ta identifikojë atë duke ju treguar detaje si historia, vendndodhja dhe orari i vizitave.",
+      "order": 3,
+      "is_published": true,
+      "created_at": "2026-07-09T11:18:59.958Z",
+      "updated_at": "2026-07-09T11:18:59.958Z"
+    }
+  },
+  {
+    "model": "guide.faq",
+    "pk": 5,
+    "fields": {
+      "question": "Si mund të bëhem pjesë e platformës si udhërrëfyes apo të kontribuoj me informacione?",
+      "answer": "Na kontaktoni përmes faqes \"Kontakt\" me të dhënat tuaja dhe përshkrimin e kontributit që doni të bëni. Ekipi ynë do t'ju kthejë përgjigje sa më shpejt.",
+      "order": 4,
+      "is_published": true,
+      "created_at": "2026-07-09T11:18:59.958Z",
+      "updated_at": "2026-07-09T11:18:59.958Z"
+    }
+  }
+]
