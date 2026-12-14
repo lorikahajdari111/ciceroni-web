@@ -39,6 +39,7 @@ The screenshots below show the public website, landmark pages, blog/news, FAQ, c
 ![Screenshot 08](docs/screenshots/screenshot-08.png)
 ![Screenshot 09](docs/screenshots/screenshot-09.png)
 ![Screenshot 10](docs/screenshots/screenshot-10.png)
+![Screenshot 11](docs/screenshots/screenshot-11.png)
 
 ## Project Structure
 
