@@ -4,6 +4,8 @@ A Django web application for discovering cultural landmarks, with a public websi
 
 Built by **Lorika Hajdari** as a university diploma project.
 
+**Live demo:** [https://ciceroni-web.onrender.com](https://ciceroni-web.onrender.com)
+
 ## Features
 
 - Landmark browsing, detail pages, and search
@@ -138,8 +140,8 @@ A Render blueprint is included in `render.yaml`.
 
 1. Push this repository to GitHub.
 2. In Render, create a new **Web Service** from the repo.
-3. Set environment variables: `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, and `CORS_ALLOWED_ORIGINS` if needed.
-4. Deploy — Render runs `pip install -r requirements.txt` and starts `gunicorn ciceroni.wsgi`.
+3. Set environment variables: `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, and `CORS_ALLOWED_ORIGINS` if needed. Optionally set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to auto-create an admin account on deploy.
+4. Deploy — Render runs migrations, loads the sample content fixture, collects static files, and starts `gunicorn ciceroni.wsgi`.
 
 Note: SQLite is fine for a demo, but for production consider PostgreSQL and persistent storage.
 
