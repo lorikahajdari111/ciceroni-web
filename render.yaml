@@ -4,7 +4,7 @@ services:
     env: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: python manage.py migrate && python manage.py loaddata public_content && python manage.py collectstatic --noinput && gunicorn ciceroni.wsgi --bind 0.0.0.0:$PORT
+    startCommand: python manage.py migrate && python manage.py loaddata public_content && python manage.py ensure_admin && python manage.py collectstatic --noinput && gunicorn ciceroni.wsgi --bind 0.0.0.0:$PORT
     healthCheckPath: /
     envVars:
       - key: SECRET_KEY
@@ -16,4 +16,10 @@ services:
       - key: CSRF_TRUSTED_ORIGINS
         sync: false
       - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
         sync: false
